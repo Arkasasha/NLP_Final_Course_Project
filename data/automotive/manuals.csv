@@ -1,0 +1,61 @@
+id,model,year,file_stem,url
+1,Mazda3 Sedan / Hatchback,2024,2024-mazda3,https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2024/m3h/2024-mazda3-hatchback-sedan-owners-manual.pdf
+2,Mazda MX-5 Miata,2024,02-2024-mazda-mx-5-miata,https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2024/mx-5/2024-mx-5-miata-owners-manual2.pdf
+3,Mazda CX-30,2024,03-2024-mazda-cx-30,https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2024/cx-30/2024-cx-30-owners-manual.pdf
+4,Mazda CX-5,2024,04-2024-mazda-cx-5,https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2024/cx-5/2024-mazda-cx-5-vehicle-owners-manual.pdf
+5,Mazda CX-50,2024,05-2024-mazda-cx-50,https://www.mazdausa.com/siteassets/pdf/owners-optimized/2023/cx-50/2024_cx-50_owners-manual_v2.pdf
+6,Mazda CX-90,2024,06-2024-mazda-cx-90,https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2024/cx-90/2024-cx-90-vehicle-owners-manual.pdf
+7,Ford Mustang,2024,07-2024-ford-mustang,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Mustang_Owners_Manual_version_1_om_EN-US.pdf
+8,Ford Mustang Mach-E,2024,08-2024-ford-mustang-mach-e,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Mustang_Mach-E_Owners_Manual_version_1_om_EN-US.pdf
+9,Ford Bronco,2024,09-2024-ford-bronco,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Bronco_Owners_Manual_version_1_om_EN-US.pdf
+10,Ford Edge,2024,10-2024-ford-edge,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Edge_Owners_Manual_version_1_om_EN-US.pdf
+11,Ford Explorer,2024,11-2024-ford-explorer,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Explorer_Owners_Manual_version_1_om_EN-US.pdf
+12,Ford Maverick,2024,12-2024-ford-maverick,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Maverick_Owners_Manual_version_1_om_EN-US.pdf
+13,Ford Ranger,2024,13-2024-ford-ranger,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Ranger_Owners_Manual_version_1_om_EN-US.pdf
+14,Ford F-150,2024,14-2024-ford-f-150,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_F-150_Owners_Manual_version_1_om_EN-US.pdf
+15,Ford Transit,2024,15-2024-ford-transit,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Transit_Owners_Manual_version_1_om_EN-US.pdf
+16,Nissan Altima,2024,16-2024-nissan-altima,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2024/2024-nissan-altima-owner-manual.pdf
+17,Nissan Sentra,2024,17-2024-nissan-sentra,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf
+18,Nissan Z,2024,18-2024-nissan-z,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/nissan-z/2024/2024-nissan-z-owner-manual.pdf
+19,Nissan LEAF,2024,19-2024-nissan-leaf,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/leaf/2024/2024-nissan-leaf-owner-manual.pdf
+20,Nissan ARIYA,2024,20-2024-nissan-ariya,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/nissan-ariya/2024/2024-nissan-ariya-owner-manual.pdf
+21,Nissan Kicks,2024,21-2024-nissan-kicks,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2024/2024-nissan-kicks-owner-manual.pdf
+22,Nissan Rogue,2024,22-2024-nissan-rogue,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2024/2024-nissan-rogue-owner-manual.pdf
+23,Nissan Pathfinder,2024,23-2024-nissan-pathfinder,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/pathfinder/2024/2024-nissan-pathfinder-owner-manual.pdf
+24,Nissan Armada,2024,24-2024-nissan-armada,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/armada/2024/2024-nissan-armada-owner-manual.pdf
+25,Nissan Frontier,2024,25-2024-nissan-frontier,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/frontier/2024/2024-nissan-frontier-owner-manual.pdf
+26,Infiniti Q50,2024,26-2024-infiniti-q50,https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/q50/2024/2024-infiniti-q50-owner-manual.pdf
+27,Infiniti QX50,2024,27-2024-infiniti-qx50,https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx50/2024/2024-infiniti-qx50-owner-manual.pdf
+28,Infiniti QX55,2024,28-2024-infiniti-qx55,https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx55/2024/2024-infiniti-qx55-owner-manual.pdf
+29,Infiniti QX60,2024,29-2024-infiniti-qx60,https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx60/2024/2024-infiniti-qx60-owner-manual.pdf
+30,Infiniti QX80,2024,30-2024-infiniti-qx80,https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx80/2024/2024-infiniti-qx80-owner-manual.pdf
+31,Chevrolet Blazer,2024,31-2024-chevrolet-blazer,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8857/en_US/3.0/24_CHEV_Blazer_OM_en_US_U_85528966B_2023OCT10_2P.pdf
+32,Chevrolet Bolt EUV,2023,32-2023-chevrolet-bolt-euv,https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/23_CHEV_Bolt_EUV_OM_en_US_U_84953315D_2023OCT20_4P.pdf
+33,Chevrolet Colorado,2024,33-2024-chevrolet-colorado,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9058/en_US/3.0/24_CHEV_Colorado_OM_en_US_U_17725379B_2024MAR05_2P_INS1.pdf
+34,Chevrolet Corvette,2025,34-2025-chevrolet-corvette,https://contentdelivery.ext.gm.com/content/dam/cope/en_ca/public/pdf_assets/active/owners_manuals_browse/25.5_CHEV_Corvette_OM_en_US_U_19087388A_2025MAR10.pdf
+35,Chevrolet Silverado 1500,2024,35-2024-chevrolet-silverado-1500,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8860/en_US/4.0/24_CHEV_Silverado_1500_OM_en_US_U_85516379C_2024MAR04_3P.pdf
+36,Chevrolet Tahoe / Suburban,2024,36-2024-chevrolet-tahoe-suburban,https://contentdelivery.ext.gm.com/content/dam/cope/en_ca/public/pdf_assets/active/owners_manuals_browse/24_CHEV_Tahoe_Suburban_OM_en_US_U_85657847C_2025FEB13_3P.pdf
+37,Chevrolet Trax,2024,37-2024-chevrolet-trax,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8662/en_US/4.0/24_CHEV_TRAX_OM_en_US_U_85522260C_2024JUL19_3P.pdf
+38,Buick Enclave,2024,38-2024-buick-enclave,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8832/en_US/3.0/24_BUI_Enclave_OM_en_US_U_85158970B_2023AUG03_2P_.pdf
+39,Cadillac Escalade,2022,39-2022-cadillac-escalade,https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2022/22_CAD_Escalade_OM_en_US_U_84793868D_2025MAY13_4P.pdf
+40,Cadillac LYRIQ,2024,40-2024-cadillac-lyriq,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8820/en_US/3.0/24_CAD_LYRIQ_OM_en_US_U_16877913C_2024FEB28_3P.pdf
+41,GMC Acadia / Acadia Denali,2024,41-2024-gmc-acadia-acadia-denali,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/9000/MA9156/en_US/4.0/24_GMC_Acadia_Acadia_Denali_OM_en_US_U_17955620D_2024OCT10_4P.pdf
+42,GMC Canyon / Canyon Denali,2023,42-2023-gmc-canyon-canyon-denali,https://contentdelivery.ext.gm.com/bypass/gma-content-api/resources/sites/GMA/content/staging/MANUALS/8000/MA8625/en_US/4.0/23_GMC_Canyon_Canyon_Denali_OM_en_US_U_16510661B_2023MAY09_2P_INS1.pdf
+43,Lincoln Aviator,2024,43-2024-lincoln-aviator,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Lincoln_Aviator_Owners_Manual_version_1_om_EN-US.pdf
+44,Lincoln Corsair,2024,44-2024-lincoln-corsair,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Lincoln_Corsair_Owners_Manual_version_1_om_EN-US.pdf
+45,Lincoln Navigator,2024,45-2024-lincoln-navigator,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Lincoln_Navigator_Owner%27s_Manual_version_1_EN-US.pdf
+46,Nissan GT-R,2024,46-2024-nissan-gt-r,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/gtr/2024/2024-nissan-gtr-owner-manual.pdf
+47,Nissan Maxima,2023,47-2023-nissan-maxima,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/maxima/2023/2023-nissan-maxima-owner-manual.pdf
+48,Nissan Murano,2024,48-2024-nissan-murano,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/murano/2024/2024-nissan-murano-owner-manual.pdf
+49,Nissan Titan,2024,49-2024-nissan-titan,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/titan/2024/2024-nissan-titan-owner-manual.pdf
+50,Nissan Versa,2024,50-2024-nissan-versa,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/versasedan/2024/2024-nissan-versa-owner-manual.pdf
+51,Ford Bronco Sport,2024,51-2024-ford-bronco-sport,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Bronco_Sport_Owners_Manual_version_1_om_EN-US.pdf
+52,Ford EcoSport,2018,52-2018-ford-ecosport,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-EcoSport-Owners-Manual-version-1_om_EN_US.pdf
+53,Ford Escape,2024,53-2024-ford-escape,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Escape_Owners_Manual_version_1_om_EN-US.pdf
+54,Ford Expedition,2024,54-2024-ford-expedition,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Expedition_Owners_Manual_version_1_om_EN-US.pdf
+55,Ford F-150 Lightning,2024,55-2024-ford-f-150-lightning,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_F-150_Lightning_Owners_Manual_version_1_om_EN-US.pdf
+56,Ford Fiesta,2018,56-2018-ford-fiesta,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Fiesta-Owners-Manual-version-1_om_EN-US_10_2017.pdf
+57,Ford Focus,2018,57-2018-ford-focus,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Focus-Owner-Manual-version-1_om_EN-US_09_2017.pdf
+58,Ford Fusion,2018,58-2018-ford-fusion,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2018-Ford-Fusion-Owners-Manual-version-1_om_EN-US-05_2017.pdf
+59,Ford Super Duty,2024,59-2024-ford-super-duty,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_Super_Duty_Owners_Manual_version_1.1_om_EN-US.pdf
+60,Ford Transit Connect,2020,60-2020-ford-transit-connect,https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2020-Ford-Transit-Connect-Owners-Manual-version-1_om_EN-US_07_2019.pdf
