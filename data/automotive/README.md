@@ -1,6 +1,6 @@
 # Vehicle owner manuals
 
-[manuals.csv](manuals.csv) maps the 60 review-list numbers to model years, source URLs and filenames. Each `file_stem` has a PDF and a UTF-8 TXT. Search the TXT for `===== PDF page 265 =====` to open the corresponding physical page in a PDF viewer. The page number printed inside the manual may differ.
+[manuals.csv](manuals.csv) maps the 60 review-list numbers to model years, source URLs and filenames. Each `file_stem` has a PDF and a UTF-8 TXT in [manuals](manuals/). Search the TXT for `===== PDF page 265 =====` to open the corresponding physical page in a PDF viewer. The page number printed inside the manual may differ.
 
 [comparison.pdf](comparison.pdf) shows one original page alongside its extracted text for each manual, in list order. [extraction-audit.csv](extraction-audit.csv) lists every page without extractable text and three comparison pages per manual. Sample selection covers running text, a page with an image, and a page with numbers and units.
 
@@ -31,3 +31,9 @@ The initial Mazda3 TXT was extracted with pypdf. The other 59 were extracted wit
 python scripts/extract_manuals.py
 python scripts/compare_manuals.py
 ```
+
+## Clean text for search
+
+The [clean_txts directory](clean_txts/) contains one UTF-8 TXT per original PDF. The TXT files in [manuals](manuals/) are the initial extractions used for comparison. Regenerate the clean copies with `python scripts/clean_manuals.py` from the repository root with PyMuPDF installed.
+
+Each physical page starts with `===== PDF page N =====`, including pages with no text. Each paragraph or list item occupies one line. `##` marks a detected heading. `[[Section]]` records a change in the running section title and applies until the next change. The cleaner uses page coordinates, font sizes and known publisher formats to distinguish running headers, printed page numbers and illustration IDs from body text. It joins soft line wraps and uses words found elsewhere in the source TXT when repairing wrap hyphens. Diagram-only steps and table relationships still require the original PDF.
