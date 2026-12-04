@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-04T00:20:40.105695+00:00",
+  "retriever": "SQLite FTS5 BM25 with porter unicode61 tokenizer",
+  "query": "OR of unique alphanumeric tokens after stopword removal",
+  "column_weights": {
+    "passage_id": 0,
+    "page_id": 0,
+    "model": 3.0,
+    "year": 1.5,
+    "section": 1.5,
+    "text": 1.0
+  },
+  "scored_split": "retrieval_tune",
+  "final_split_used": false,
+  "metric_denominator": "25 answerable tuning questions; unanswerable questions excluded",
+  "gold_match": "exact passage ID",
+  "corpus_sizes": {
+    "fixed_overlap": 55144,
+    "section_aware": 51542
+  },
+  "timings": {
+    "fixed_overlap": {
+      "index_seconds": 2.339,
+      "search_30_questions_seconds": 3.655
+    },
+    "section_aware": {
+      "index_seconds": 2.127,
+      "search_30_questions_seconds": 3.404
+    }
+  },
+  "questions_source": "data\\retrieval_question_worksheet.csv"
+}

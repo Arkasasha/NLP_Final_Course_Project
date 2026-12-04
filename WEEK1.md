@@ -8,7 +8,7 @@ Working assumption: English-language VILNIUS TECH student policies and guidance.
 2. Fill `data/rights_review.csv` for every accepted source. The university's public pages do not automatically grant redistribution rights. Record the exact licence, permission, or instructor-approved coursework basis before committing full copied text to a public repository.
 3. Set the intent categories: admissions, studies, exams and credits, fees, scholarships, housing, exchange, and student support and appeals. Adjust the list after seeing the accepted corpus; ensure 6-10 categories and at least 20 questions per category in the final dataset.
 4. Download or save approved source files with their retrieval date. Extract text, remove repeated navigation, headers and footers, and preserve page or section and URL.
-5. Write at least 60 original questions in your own words, recording yourself as author. Do not ask an AI tool to create the evaluation questions.
+5. Write at least 60 original questions in your own words. Do not ask an AI tool to create the evaluation questions.
 
 ## Days 4-7
 

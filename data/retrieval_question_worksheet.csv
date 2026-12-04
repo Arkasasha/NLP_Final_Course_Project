@@ -1,0 +1,61 @@
+question_id,split,target_intent,target_answerable,target_paraphrase,question,source_id,gold_page_id,gold_fixed_passage_id,gold_section_passage_id,paraphrase_of
+RQ001,retrieval_tune,controls_driving,false,false,What cruise-control speed did I set on my 2024 Mazda3 yesterday?,1,,,,
+RQ002,retrieval_tune,controls_driving,true,true,"On my 2024 Mazda3, does using the rear washer also move the rear wiper?",1,M001-P0208,M001-P0208-F001,M001-P0208-S001,RQ003
+RQ003,retrieval_tune,controls_driving,true,false,What happens when I use the rear washer on a 2024 Mazda3?,1,M001-P0208,M001-P0208-F001,M001-P0208-S001,
+RQ004,retrieval_tune,controls_driving,true,false,Where is the exterior lamp control in a 2024 Chevrolet Blazer?,31,M031-P0119,M031-P0119-F002,M031-P0119-S003,
+RQ005,retrieval_tune,controls_driving,true,false,How many times can I extend a remote start on a 2024 Ford F-150?,14,M014-P0188,M014-P0188-F001,M014-P0188-S001,
+RQ006,retrieval_tune,safety_driver_assistance,false,false,Did lane keeping intervene during my last drive in my 2024 Ford F-150?,14,,,,
+RQ007,retrieval_tune,safety_driver_assistance,true,true,How does the 2024 F-150 instrument cluster show that lane keeping is enabled?,14,M014-P0386,M014-P0386-F001,M014-P0386-S001,RQ008
+RQ008,retrieval_tune,safety_driver_assistance,true,false,What appears on the 2024 Ford F-150 display when lane keeping is switched on?,14,M014-P0386,M014-P0386-F001,M014-P0386-S001,
+RQ009,retrieval_tune,safety_driver_assistance,true,false,Above what speed can IntelliBeam activate high beams in a 2024 Chevrolet Blazer?,31,M031-P0120,M031-P0120-F001,M031-P0120-S002,
+RQ010,retrieval_tune,safety_driver_assistance,true,false,What does the Horn & Alert Rear Door Alert setting do in a 2024 Nissan Altima?,16,M016-P0122,M016-P0122-F001,M016-P0122-S001,
+RQ011,retrieval_tune,maintenance_service,false,false,On what date was the oil last changed in my own 2024 Nissan Altima?,16,,,,
+RQ012,retrieval_tune,maintenance_service,true,true,"Before reading the dipstick on my 2024 Mazda3, how long must the stopped engine sit?",1,M001-P0505,M001-P0505-F001,M001-P0505-S001,RQ013
+RQ013,retrieval_tune,maintenance_service,true,false,How long should I wait after switching off a 2024 Mazda3 engine before checking its oil?,1,M001-P0505,M001-P0505-F001,M001-P0505-S001,
+RQ014,retrieval_tune,maintenance_service,true,false,At what distance does Nissan recommend rotating the tires on a 2024 Altima with the 2.5L engine?,16,M016-P0531,M016-P0531-F001,M016-P0531-S001,
+RQ015,retrieval_tune,warnings_troubleshooting,false,false,Which diagnostic trouble code is currently stored in my 2024 Chevrolet Blazer?,31,,,,
+RQ016,retrieval_tune,warnings_troubleshooting,true,true,My 2024 Mazda3 oil-pressure warning illuminated on the road. What immediate action does the manual give?,1,M001-P0468,M001-P0468-F001,M001-P0468-S001,RQ017
+RQ017,retrieval_tune,warnings_troubleshooting,true,false,What should I do first if the engine oil warning light comes on while driving a 2024 Mazda3?,1,M001-P0468,M001-P0468-F001,M001-P0468-S001,
+RQ018,retrieval_tune,warnings_troubleshooting,true,false,What does a steady tire pressure light mean in a 2024 Chevrolet Blazer?,31,M031-P0108,M031-P0108-F001,M031-P0108-S001,
+RQ019,retrieval_tune,specifications_capacities,false,false,What is the current measured cargo weight in my 2024 Ford F-150?,14,,,,
+RQ020,retrieval_tune,specifications_capacities,true,true,"For a U.S./Canada 2024 Mazda3 with the 2.5L engine, what SAE oil grade should I use?",1,M001-P0505,M001-P0505-F001,M001-P0505-S001,RQ021
+RQ021,retrieval_tune,specifications_capacities,true,false,Which engine oil viscosity is specified for the U.S./Canada 2024 Mazda3 SKYACTIV-G 2.5?,1,M001-P0505,M001-P0505-F001,M001-P0505-S001,
+RQ022,retrieval_tune,specifications_capacities,true,false,What tongue-weight range does the 2024 Ford F-150 manual recommend as a share of loaded trailer weight?,14,M014-P0429,M014-P0429-F002,M014-P0429-S002,
+RQ023,retrieval_tune,infotainment_connectivity,true,false,How many Bluetooth devices can a 2024 Chevrolet Blazer pair?,31,M031-P0154,M031-P0154-F001,M031-P0154-S002,
+RQ024,retrieval_tune,infotainment_connectivity,true,false,Can I pair a new Bluetooth phone while a 2024 Chevrolet Blazer is moving?,31,M031-P0155,M031-P0155-F002,M031-P0155-S002,
+RQ025,retrieval_tune,infotainment_connectivity,true,false,Where is the wireless phone charger in a 2024 Nissan ARIYA?,20,M020-P0252,M020-P0252-F001,M020-P0252-S001,
+RQ026,retrieval_tune,infotainment_connectivity,true,false,What phone connection does 911 Assist use in a 2024 Ford F-150?,14,M014-P0094,M014-P0094-F001,M014-P0094-S001,
+RQ027,retrieval_tune,comfort_access,true,false,When do the 2024 Ford F-150 heated seats turn on if their remote-start setting is Auto?,14,M014-P0188,M014-P0188-F001,M014-P0188-S002,
+RQ028,retrieval_tune,comfort_access,true,false,What may happen after a 2024 Chevrolet Blazer heated seat stays on high for about 30 minutes?,31,M031-P0042,M031-P0042-F001,M031-P0042-S001,
+RQ029,retrieval_tune,comfort_access,true,false,After how long does the 2024 Nissan ARIYA heated steering wheel switch off automatically?,20,M020-P0244,M020-P0244-F001,M020-P0244-S001,
+RQ030,retrieval_tune,comfort_access,true,false,Which defogger operates together with the mirror defoggers in a 2024 Mazda3?,1,M001-P0211,M001-P0211-F001,M001-P0211-S001,
+RQ031,retrieval_final,controls_driving,true,false,What ignition state is needed to operate the windshield wipers on a 2024 Mazda CX-5?,4,M004-P0240,M004-P0240-F001,M004-P0240-S001,
+RQ032,retrieval_final,controls_driving,true,false,How do I set the current cruise-control speed in a 2024 Ford Ranger?,13,M013-P0265,M013-P0265-F001,M013-P0265-S002,
+RQ033,retrieval_final,controls_driving,true,false,"After locking a 2024 Nissan Pathfinder, how soon must I hold the remote-start button?",23,M023-P0259,M023-P0259-F001,M023-P0259-S001,
+RQ034,retrieval_final,controls_driving,true,false,Which two switches must be in AUTO for the 2024 Mazda CX-5 headlights to respond to sustained auto-wiper operation?,4,M004-P0236,M004-P0236-F001,M004-P0236-S001,
+RQ035,retrieval_final,safety_driver_assistance,true,false,Where does Nissan recommend seating pre-teens and children in a 2024 Pathfinder?,23,M023-P0053,M023-P0053-F001,M023-P0053-S001,
+RQ036,retrieval_final,safety_driver_assistance,true,false,What three levels of assistance can Pre-Collision Assist provide in a 2024 Ford Ranger?,13,M013-P0314,M013-P0314-F001,M013-P0314-S001,
+RQ037,retrieval_final,safety_driver_assistance,true,false,Does lane keeping in a 2024 Lincoln Aviator replace the driver's responsibility to steer carefully?,43,M043-P0321,M043-P0321-F001,M043-P0321-S002,
+RQ038,retrieval_final,safety_driver_assistance,true,false,Why should radiator antifreeze not be used as windshield washer fluid in a 2024 Mazda CX-5?,4,M004-P0240,M004-P0240-F001,M004-P0240-S001,
+RQ039,retrieval_final,maintenance_service,false,false,What was the odometer reading at my last 2024 Mazda CX-5 oil change?,4,,,,
+RQ040,retrieval_final,maintenance_service,true,true,What is the purpose of rotating the wheels and tires on a 2024 Silverado 1500?,35,M035-P0391,M035-P0391-F001,M035-P0391-S002,RQ041
+RQ041,retrieval_final,maintenance_service,true,false,Why are tires rotated on a 2024 Chevrolet Silverado 1500?,35,M035-P0391,M035-P0391-F001,M035-P0391-S002,
+RQ042,retrieval_final,maintenance_service,true,false,Which schedule should determine when I change the engine oil and filter on a 2024 Mazda CX-5?,4,M004-P0148,M004-P0148-F001,M004-P0148-S001,
+RQ043,retrieval_final,maintenance_service,true,false,What brake-fluid levels can affect the brake system in a 2024 Ford Ranger?,13,M013-P0220,M013-P0220-F001,M013-P0220-S001,
+RQ044,retrieval_final,warnings_troubleshooting,false,false,Which sensor is failing right now in my particular 2024 Nissan Pathfinder?,23,,,,
+RQ045,retrieval_final,warnings_troubleshooting,true,true,Could the 2024 Pathfinder low-tire-pressure lamp mean a TPMS fault as well as an underinflated tire?,23,M023-P0123,M023-P0123-F001,M023-P0123-S001,RQ046
+RQ046,retrieval_final,warnings_troubleshooting,true,false,What two conditions can trigger the low tire pressure warning light in a 2024 Nissan Pathfinder?,23,M023-P0123,M023-P0123-F001,M023-P0123-S001,
+RQ047,retrieval_final,warnings_troubleshooting,true,false,What does the check-engine light indicate if it stays on while a 2024 Silverado 1500 engine is running?,35,M035-P0120,M035-P0120-F001,M035-P0120-S002,
+RQ048,retrieval_final,warnings_troubleshooting,true,false,Why might a 2024 Lincoln Aviator display 'AWD Temporarily Disabled'?,43,M043-P0146,M043-P0146-F001,M043-P0146-S001,
+RQ049,retrieval_final,specifications_capacities,false,false,What is the measured payload in my 2024 Silverado 1500 right now?,35,,,,
+RQ050,retrieval_final,specifications_capacities,true,true,"How fast may I drive a 2024 Mazda CX-5 with snow chains, according to its manual?",4,M004-P0145,M004-P0145-F001,M004-P0145-S001,RQ051
+RQ051,retrieval_final,specifications_capacities,true,false,What speed limit does the 2024 Mazda CX-5 manual give when tire chains are fitted?,4,M004-P0145,M004-P0145-F001,M004-P0145-S001,
+RQ052,retrieval_final,specifications_capacities,true,false,How much above the door-label recommendation should snow tires be inflated on a 2024 Mazda CX-5?,4,M004-P0144,M004-P0144-F001,M004-P0144-S002,
+RQ053,retrieval_final,infotainment_connectivity,false,false,Which phone is currently paired to my 2024 Lincoln Aviator?,43,,,,
+RQ054,retrieval_final,infotainment_connectivity,true,true,How many phones or other Bluetooth devices can the 2024 Silverado 1500 remember?,35,M035-P0169,M035-P0169-F001,M035-P0169-S002,RQ055
+RQ055,retrieval_final,infotainment_connectivity,true,false,What is the maximum number of paired Bluetooth devices in a 2024 Chevrolet Silverado 1500?,35,M035-P0169,M035-P0169-F001,M035-P0169-S002,
+RQ056,retrieval_final,infotainment_connectivity,true,false,How do I start a voice command in a 2024 Lincoln Aviator?,43,M043-P0513,M043-P0513-F001,M043-P0513-S002,
+RQ057,retrieval_final,comfort_access,false,false,What cabin temperature is currently set in my 2024 Mazda CX-5?,4,,,,
+RQ058,retrieval_final,comfort_access,true,true,"If I restart my 2024 Pathfinder, will its seat-heater setting be preserved?",23,M023-P0198,M023-P0198-F002,M023-P0198-S001,RQ059
+RQ059,retrieval_final,comfort_access,true,false,Do the heated seats keep their setting after restarting a 2024 Nissan Pathfinder?,23,M023-P0198,M023-P0198-F002,M023-P0198-S001,
+RQ060,retrieval_final,comfort_access,true,false,When can I use the heated steering wheel in a 2024 Lincoln Aviator?,43,M043-P0107,M043-P0107-F001,M043-P0107-S001,
