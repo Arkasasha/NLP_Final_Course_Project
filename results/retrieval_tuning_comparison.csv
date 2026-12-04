@@ -1,0 +1,5 @@
+retriever,strategy,corpus_passages,tuning_questions,answerable_scored,unanswerable_unscored,recall_at_1,recall_at_3,recall_at_5,mrr
+bm25,fixed_overlap,55144,30,25,5,0.24,0.64,0.72,0.45306889952153107
+multilingual_e5_small,fixed_overlap,55144,30,25,5,0.12,0.28,0.36,0.24878900525559028
+bm25,section_aware,51542,30,25,5,0.24,0.72,0.76,0.4822389906389906
+multilingual_e5_small,section_aware,51542,30,25,5,0.24,0.48,0.48,0.38317590135469387

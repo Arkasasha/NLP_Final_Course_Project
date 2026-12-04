@@ -6,4 +6,12 @@ The FTS5 index uses Porter stemming and BM25. It searches model, year, section, 
 
 Recall@1, Recall@3, Recall@5, and MRR use exact gold passage IDs. The denominator is the 25 answerable tuning questions. The 5 unanswerable tuning questions are searched for inspection but excluded from these metrics because they have no gold passage. An exact-ID miss can still retrieve a different supporting passage on the same PDF page; inspect the prediction file before interpreting individual errors.
 
-These questions were AI-authored drafts. The project plan calls for student-written evaluation questions, so these numbers are a provisional pipeline baseline, not a final assignment result. Rewrite and re-label questions yourself before using the metrics as final evidence.
+The questions were AI-authored and subsequently reviewed by the student. The project plan calls for student-written evaluation questions, so confirm with the instructor whether reviewed AI-authored questions satisfy that requirement before presenting the numbers as final assignment evidence.
+
+`dense_retrieval_comparison.md` reports the multilingual E5 small comparison on the same tuning questions and full fixed/section passage sets. The raw comparison is in `retrieval_tuning_comparison.csv`.
+
+`intent_classifier_comparison.md` reports the separate 250-question intent-classification experiment: TF-IDF plus logistic regression and a fine-tuned BERT miniature, three seeds each, with validation and held-out test results.
+
+`refusal_threshold_report.md` records the BM25 section-aware refusal threshold selected from the retrieval tuning split only, with answer/refusal counts at several cutoffs. The reserved retrieval final split remains unused.
+
+`experiment_log.md` and `experiment_log.csv` consolidate settings, seeds, metrics, and runtime for the completed retrieval, preprocessing, refusal, and classifier experiments. `failure_catalog.csv`, `failure_summary.csv`, and `classifier_confusion_summary.csv` start the categorized failure list.

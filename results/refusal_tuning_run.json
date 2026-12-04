@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-04T13:20:47.943644+00:00",
+  "retriever": "SQLite FTS5 BM25",
+  "chunk_strategy": "section_aware",
+  "corpus_passages": 51542,
+  "score": "negative of SQLite bm25 for top passage",
+  "higher_score_means": "stronger keyword match",
+  "decision": "answer if evidence_score >= threshold; otherwise refuse",
+  "selection": "maximize balanced answerability accuracy; tie-break by fewer false refusals",
+  "threshold": 21.306870963924382,
+  "selected_counts": {
+    "threshold": 21.306870963924382,
+    "answered_total": 24,
+    "refused_total": 6,
+    "answerable_answered": 23,
+    "answerable_wrongly_refused": 2,
+    "unanswerable_wrongly_answered": 1,
+    "unanswerable_correctly_refused": 4,
+    "balanced_accuracy": 0.8600000000000001,
+    "refusal_precision": 0.6666666666666666,
+    "refusal_recall": 0.8
+  },
+  "scored_split": "retrieval_tune",
+  "tuning_questions": 30,
+  "answerable": 25,
+  "unanswerable": 5,
+  "final_split_used": false,
+  "important_limit": "A retrieval match score does not verify answer correctness",
+  "runtime_seconds": 3.318
+}

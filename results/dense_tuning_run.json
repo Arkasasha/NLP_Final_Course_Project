@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-04T13:21:19.613924+00:00",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "device": "cuda",
+  "batch_size": 64,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "passage_format": "passage: {year} {model} {section} {text}",
+  "max_seq_length": 512,
+  "pooling": "model SentenceTransformer configuration",
+  "normalized_embeddings": true,
+  "similarity": "cosine via normalized dot product",
+  "scored_split": "retrieval_tune",
+  "final_split_used": false,
+  "metric_denominator": "25 answerable tuning questions",
+  "gold_match": "exact passage ID",
+  "corpus_sha256": {
+    "fixed_overlap": "482bf76f139be8f99cea397efc142124a034d4eac905cd7437bc33f655e216f9",
+    "section_aware": "b475db052060fca9486a5d2bff8ed106a8d4f37c7c0230480870b2166d6ef5b8"
+  },
+  "timings": {
+    "fixed_overlap": {
+      "encoding_this_run_seconds": 0.0,
+      "initial_encoding_seconds": 295.461,
+      "search_30_questions_seconds": 0.172
+    },
+    "section_aware": {
+      "encoding_this_run_seconds": 0.0,
+      "initial_encoding_seconds": 325.956,
+      "search_30_questions_seconds": 0.148
+    }
+  }
+}

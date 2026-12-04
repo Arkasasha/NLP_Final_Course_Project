@@ -1,7 +1,7 @@
 # Week 1 data workflow
 `passages.csv` holds cleaned text with stable IDs and a section or page reference. Compare fixed-size overlapping chunks and section-aware chunks using separate `chunk_strategy` values. Do not count a document twice because it has multiple chunks.
 
-`questions.csv` contains 250 AI-drafted questions for review, with at least 35 per intent. The first 60 preserve the retrieval worksheet: 30 `retrieval_tune` and 30 reserved `retrieval_final`, including 10 unanswerable questions and 10 deliberate paraphrases required by the brief. The additional 190 use `split=intent_pool` and are linked to a source PDF page and gold passages for both chunking strategies. Those 190 questions have distinct, passage-specific targets recorded in `question_revisions.tsv`. The CSV deliberately has no author column. Review and rewrite the drafts against their linked PDF pages before treating them as student-written questions. Do not use the final retrieval split to choose models or thresholds.
+`questions.csv` contains 250 AI-drafted, student-reviewed questions, with at least 35 per intent. The first 60 preserve the retrieval worksheet: 30 `retrieval_tune` and 30 reserved `retrieval_final`, including 10 unanswerable questions and 10 deliberate paraphrases required by the brief. The additional 190 use `split=intent_pool` and are linked to a source PDF page and gold passages for both chunking strategies. Those 190 questions have distinct, passage-specific targets recorded in `question_revisions.tsv`. The CSV deliberately has no author column. Student review does not change AI authorship if the assignment specifically requires student-written questions. Do not use the final retrieval split to choose models or thresholds.
 
 For the intent classifier, split by `source_id` into train, validation, and test. Keep those splits distinct from the retrieval evaluation split.
 
@@ -9,7 +9,23 @@ For the intent classifier, split by `source_id` into train, validation, and test
 
 Run `.venv\Scripts\python.exe scripts\split_classifier.py` to regenerate `classifier_questions.csv` from `questions.csv`. It adds `classifier_split` while retaining the separate retrieval `split` column. All questions from a given source manual stay together. The deterministic seed is 42. The current split has 177 train questions from 39 manuals, 38 validation questions from 8 manuals, and 35 held-out test questions from 8 manuals. Five of the 60 collected manuals have no questions and therefore do not appear in these counts. Each of the seven intents appears in every split; counts are in `../results/classifier_category_counts.csv`.
 
-`../results/classifier_cross_split_near_duplicates.csv` checks same-intent question pairs across splits with character similarity of at least 0.85. It now has zero data rows after the 190 new questions were rewritten from their evidence passages. The original 10 deliberate paraphrases remain in the retrieval evaluation set. Similarity screening cannot establish that every question is semantically distinct, so review the questions and source passages before training. The question file remains a draft pending your review.
+`../results/classifier_cross_split_near_duplicates.csv` checks same-intent question pairs across splits with character similarity of at least 0.85. It now has zero data rows after the 190 new questions were rewritten from their evidence passages. The original 10 deliberate paraphrases remain in the retrieval evaluation set. Similarity screening cannot establish that every question is semantically distinct. The student has reviewed the 250 questions.
+
+## Preprocessing comparison
+
+`../results/preprocessing_experiment.md` records an English-language hypothesis and a controlled stopword comparison using only classifier training and validation questions. Regenerate its category scores with `.venv\Scripts\python.exe scripts\compare_preprocessing.py`; the held-out classifier test split remains unused.
+
+## Dense retrieval comparison
+
+`../results/dense_retrieval_comparison.md` compares multilingual E5 small with the BM25 baseline on the same retrieval-tuning questions and both full passage corpora. The encoder uses the model-required `query: ` and `passage: ` prefixes. The final retrieval split remains reserved.
+
+## Intent classifier comparison
+
+`../results/intent_classifier_comparison.md` compares TF-IDF plus logistic regression with a small fine-tuned BERT model on the 250-question document-grouped dataset. Both methods use three seeds and the same train, validation, and held-out test rows. The test set has now been evaluated; do not use its scores to change training settings.
+
+## Experiment log and failure analysis
+
+`../results/experiment_log.md` summarizes settings, seeds, metrics, and runtime across completed experiments. `../results/failure_catalog.csv` records categorized retrieval, refusal, and classifier errors with stable question IDs. Regenerate the log and catalog from saved outputs with `.venv\Scripts\python.exe scripts\build_experiment_log.py`.
 
 An independent second labeler for 20 gold passages is required by the brief. Record their labels separately; a self-review does not count as independent agreement. Confirm the solo arrangement with the instructor.
 

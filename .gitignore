@@ -9,3 +9,5 @@ __pycache__/
 .env.*
 !.env.example
 not_needed/
+models/
+results/dense_cache/
