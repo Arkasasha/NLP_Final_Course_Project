@@ -1,0 +1,41 @@
+{
+  "measured_utc": "2026-12-05T20:20:11.603392+00:00",
+  "endpoint": "http://127.0.0.1:8765/ask",
+  "method": "POST",
+  "client": "urllib over localhost",
+  "request_order_seed": 42,
+  "question_source": "data/classifier_questions.csv",
+  "question_selection": "round-robin across intents; train/validation only; no retrieval_final or classifier test",
+  "questions": 60,
+  "warmup_requests_excluded": 5,
+  "top_k": 5,
+  "server": "uvicorn api.main:app; BM25 plus TF-IDF; CPU only",
+  "index_build_excluded": true,
+  "model_load_excluded": true,
+  "median_ms": 54.25,
+  "p95_ms": 70.509,
+  "min_ms": 30.409,
+  "max_ms": 94.345,
+  "mean_ms": 55.343,
+  "refused": 6,
+  "intent_counts": {
+    "comfort_access": 9,
+    "controls_driving": 9,
+    "infotainment_connectivity": 9,
+    "maintenance_service": 9,
+    "safety_driver_assistance": 8,
+    "specifications_capacities": 8,
+    "warnings_troubleshooting": 8
+  },
+  "machine": {
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "ram_gib": 15.31,
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.9",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "scikit_learn": "1.8.0"
+  }
+}

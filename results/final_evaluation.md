@@ -124,3 +124,16 @@ The 22 wrong answers are categorized once each:
 The current passage CSV hashes differ from those recorded by the earlier `dense_tuning_run.json`; the saved embeddings reflect the current corpus, while the old dense metrics reflect an earlier version. Rerun the dense tuning comparison before directly comparing those old numbers to current BM25 results.
 
 The baseline and BERT APIs serve a small page at `/`. It calls `/ask`, shows the extracted answer and source PDF, lists ranked passages, and keeps a prominent **Not official advice** notice visible above the form.
+
+## Task 22: CPU response time
+
+The baseline `POST /ask` endpoint was measured over **60 distinct questions** sent by `urllib` over localhost HTTP to Uvicorn, with `top_k=5`. Questions were selected round-robin across all seven intents from classifier train/validation rows, excluding both `retrieval_final` and the classifier held-out test. Request order was shuffled with seed 42. Five warmup requests were excluded. The server was already running with the persisted BM25 index and TF-IDF model loaded; startup and index-building time are not included. The baseline uses CPU only, even though the machine also has a GPU.
+
+| Latency statistic | Result |
+|---|---:|
+| Median | **54.250 ms** |
+| Mean | 55.343 ms |
+| 95th percentile | 70.509 ms |
+| Minimum / maximum | 30.409 / 94.345 ms |
+
+The measurement machine was an **AMD Ryzen 5 7535HS** with **6 physical cores, 12 logical processors, and 15.31 GiB RAM**, running **Windows 10 (build 19045)** and **Python 3.11.9**. The server used FastAPI 0.165.2, Uvicorn 0.55.0, and scikit-learn 1.8.0. Six of the 60 responses were refusals. Exact request times, question IDs, machine details, and the measurement method are in `cpu_latency_requests.csv` and `cpu_latency_run.json`. These are local machine measurements, not a latency guarantee on another laptop.

@@ -9,3 +9,5 @@ The 30 final retrieval questions were evaluated once by `python -m scripts.evalu
 `final_answer_ratings.csv` contains the Task 20 answer review for all 30 final questions. `extractive_reranking_tuning_comparison.csv` measures the extractive passage-selection fix on tuning questions only.
 
 `reruns/validation_2026-12-05/` preserves a later validation-only classifier rerun. Its CSVs must not be mixed with the canonical held-out test results; see its README and `../HANDOFF.md`.
+
+`cpu_latency_run.json` and `cpu_latency_requests.csv` record the Task 22 CPU-only baseline latency measurement over 60 localhost HTTP requests. Reproduce it with `python -m scripts.measure_cpu_latency` while the baseline server is running on port 8765.

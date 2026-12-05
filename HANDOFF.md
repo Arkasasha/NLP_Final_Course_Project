@@ -2,7 +2,7 @@
 
 ## What is ready
 
-- Tasks 1–21 are documented in `results/final_evaluation.md`. `results/final_answer_ratings.csv` contains the student-verified ratings of all 30 final questions.
+- Tasks 1–22 are documented in `results/final_evaluation.md`. `results/final_answer_ratings.csv` contains the student-verified ratings of all 30 final questions. Task 22's CPU latency measurements are in `results/cpu_latency_run.json` and `results/cpu_latency_requests.csv`.
 - The baseline FastAPI service and the simple page at `/` run with BM25 retrieval, a TF-IDF intent classifier, an extractive answer, PDF links, and a visible **Not official advice** notice.
 - The BM25 index and E5 embeddings are reproducible with the commands in `README.md`. Their large files and the model checkpoints are intentionally ignored by Git.
 
@@ -28,9 +28,8 @@ Open `http://127.0.0.1:8000/`. Training may rewrite validation CSV runtimes; ins
 
 ## Remaining tasks from Week 3
 
-1. Task 22: measure median CPU response time over at least 50 questions and record machine specifications.
-2. Task 23: finish the data card, model card, environment file, README reproduction commands, AI-assistant disclosure, and solo contribution log.
-3. Task 24: test the README from a fresh clone. State whether a classmate or the author performed the test.
-4. Task 25: prepare the four-page report, live demo, and three-minute backup video.
+1. Task 23: finish the data card, model card, environment file, README reproduction commands, AI-assistant disclosure, and solo contribution log.
+2. Task 24: test the README from a fresh clone. State whether a classmate or the author performed the test.
+3. Task 25: prepare the four-page report, live demo, and three-minute backup video.
 
 The brief's authorship and independent-labeling requirements remain disclosed in `results/final_evaluation.md`; do not present AI-drafted questions or self-review as independent student authorship or label agreement.

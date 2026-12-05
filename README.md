@@ -65,3 +65,14 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8001/ask -ContentType appli
 ```
 
 The BERT classifier runs on CPU and loads the locally saved checkpoint; it does not download the model at API startup. Because refusal still depends on BM25, BERT does not change a false refusal caused by a low retrieval score.
+
+## Measure CPU latency
+
+Start the baseline API on port 8765, then run the benchmark in a second terminal:
+
+```powershell
+.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8765
+.venv\Scripts\python.exe -m scripts.measure_cpu_latency --url http://127.0.0.1:8765/ask --count 60 --warmup 5
+```
+
+The script sends 60 distinct train/validation questions through localhost HTTP, excluding both held-out splits. It saves per-question times in `results/cpu_latency_requests.csv` and summary statistics plus machine specifications in `results/cpu_latency_run.json`. Five warmup requests, server startup, model loading, and index construction are excluded from the measured median.
