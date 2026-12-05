@@ -89,3 +89,28 @@ The matrices use rows as actual classes and columns as predictions, in this orde
 | WT | 0 | 0 | 1 | 0 | 0 | 0 | 5 |
 
 Across all three BERT test seeds, the three most frequent confusion types are **maintenance/service → warnings/troubleshooting** (5 predictions, 2 distinct questions), **controls/driving → warnings/troubleshooting** (3 predictions, 1 question), and **maintenance/service → controls/driving** (3 predictions, 1 question). The latter two tie with **warnings/troubleshooting → infotainment/connectivity** (3 predictions, 1 question). These counts reuse the same 35 questions across seeds; they are not independent cases. Full counts and question IDs are in `classifier_confusion_summary.csv`.
+
+## Task 20: manual answer review and failure analysis
+
+`final_answer_ratings.csv` records the question, returned extractive sentence, cited passage and PDF page, gold passage, rating, failure category, and reason for **all 30** `retrieval_final` questions. The student reviewed and confirmed all 30 ratings against the cited passages and gold evidence. The four labels follow the brief exactly in meaning:
+
+| Rating | Count | Rule |
+|---|---:|---|
+| Correct and supported by the cited passage | 5 | The selected sentence answers the question and its cited passage supports it. |
+| Correct but not supported | 0 | A right claim without support in its cited passage. This is uncommon for a verbatim extractive answer. |
+| Wrong | 22 | The selected sentence is irrelevant, incomplete, from the wrong vehicle, or the system refuses an answerable question or accepts a personal-state question. |
+| Correctly refused | 3 | The manual cannot answer the question and the API refuses. |
+
+The 22 wrong answers are categorized once each:
+
+| Failure category | Count | Question IDs |
+|---|---:|---|
+| Wrong sentence within retrieved material | 7 | RQ033, RQ040, RQ041, RQ046, RQ054, RQ055, RQ056 |
+| Incomplete answer | 5 | RQ036, RQ038, RQ045, RQ048, RQ060 |
+| Wrong vehicle | 3 | RQ034, RQ037, RQ051 |
+| False refusal | 3 | RQ050, RQ058, RQ059 |
+| Personal state falsely accepted | 2 | RQ053, RQ057 |
+| Wrong maintenance schedule | 1 | RQ042 |
+| Wrong dashboard indicator | 1 | RQ047 |
+
+**Fix tried and measured effect.** The extractive layer's sentence-overlap reranking selects an answer passage from the top five BM25 results instead of automatically citing rank 1. On the 23 **answered, answerable tuning** questions, exact gold-passage selection increased from **5/23** for BM25 rank 1 to **8/23** for sentence reranking, a net gain of 3 questions. One previously correct question was lost, so the change is not uniformly better. Question-level before/after results are in `extractive_reranking_tuning_comparison.csv`. This diagnostic uses only `retrieval_tune`; it does not revise the frozen retriever or threshold using final questions. Exact gold ID is a proxy for useful support, not a direct measure of answer correctness. The final ratings above expose remaining problems and were not used to tune another fix.
