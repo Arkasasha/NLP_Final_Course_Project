@@ -62,7 +62,7 @@ def main():
         for selected in selections:
             manual = manuals[selected["id"]]
             number = int(selected["side_by_side_pdf_page"])
-            pdf = ROOT / "data" / "automotive" / f"{manual['file_stem']}.pdf"
+            pdf = ROOT / "data" / "automotive" / "manuals" / f"{manual['file_stem']}.pdf"
             with pymupdf.open(pdf) as original:
                 make_page(book, manual, original[number - 1],
                           cleaned[(manual["id"], number)], number, len(original))

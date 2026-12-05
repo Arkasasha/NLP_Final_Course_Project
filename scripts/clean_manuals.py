@@ -130,7 +130,7 @@ def clean_one(task):
 
 
 if __name__ == "__main__":
-    with (ROOT / "manuals.csv").open(encoding="utf-8", newline="") as stream:
+    with (ROOT.parent / "manuals.csv").open(encoding="utf-8", newline="") as stream:
         manuals = list(csv.DictReader(stream))
     target = ROOT / "clean_txts"
     target.mkdir(exist_ok=True)

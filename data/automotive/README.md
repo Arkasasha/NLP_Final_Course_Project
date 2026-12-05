@@ -1,8 +1,8 @@
 # Vehicle owner manuals
 
-[manuals.csv](manuals.csv) maps the 60 review-list numbers to model years, source URLs and filenames. Each `file_stem` has a PDF and a UTF-8 TXT in [manuals](manuals/). Search the TXT for `===== PDF page 265 =====` to open the corresponding physical page in a PDF viewer. The page number printed inside the manual may differ.
+[manuals.csv](../manuals.csv) maps the 60 review-list numbers to model years, source URLs and filenames. Each `file_stem` has a PDF and a UTF-8 TXT in [manuals](manuals/). Search the TXT for `===== PDF page 265 =====` to open the corresponding physical page in a PDF viewer. The page number printed inside the manual may differ.
 
-[comparison.pdf](comparison.pdf) shows one original page alongside its extracted text for each manual, in list order. [extraction-audit.csv](extraction-audit.csv) lists every page without extractable text and three comparison pages per manual. Sample selection covers running text, a page with an image, and a page with numbers and units.
+[comparison.pdf](comparison.pdf) shows one original page alongside its extracted text for each manual, in list order. [extraction-audit.csv](../extraction-audit.csv) lists every page without extractable text and three comparison pages per manual. Sample selection covers running text, a page with an image, and a page with numbers and units.
 
 The TXT preserves all 32,622 page boundaries. There is some native text on 32,474 pages. A header or a caption counts as text. No OCR was applied.
 
@@ -10,7 +10,7 @@ For each sampled page, the audit compares the TXT against an independent extract
 
 ## What the comparison shows
 
-[page-review.csv](page-review.csv) records the reviewer's findings for the 60 pages shown in the comparison. Each row links to the original PDF at the reviewed page. Use the rating when choosing evidence for a question about that page.
+[page-review.csv](../page-review.csv) records the reviewer's findings for the 60 pages shown in the comparison. Each row links to the original PDF at the reviewed page. Use the rating when choosing evidence for a question about that page.
 
 | Rating | Pages | Using the extracted text |
 |---|---:|---|

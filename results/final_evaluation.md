@@ -137,3 +137,7 @@ The baseline `POST /ask` endpoint was measured over **60 distinct questions** se
 | Minimum / maximum | 30.409 / 94.345 ms |
 
 The measurement was run on **Maksym Khramtsov's computer**: an **AMD Ryzen 5 7535HS** with **6 physical cores, 12 logical processors, and 15.31 GiB RAM**, running **Windows 10 (build 19045)** and **Python 3.11.9**. The server used FastAPI 0.165.2, Uvicorn 0.55.0, and scikit-learn 1.8.0. Six of the 60 responses were refusals. Exact request times, question IDs, machine details, and the measurement method are in `cpu_latency_requests.csv` and `cpu_latency_run.json`. These are local machine measurements, not a latency guarantee on another laptop.
+
+## Task 23: reproducibility and disclosure
+
+The repository root `README.md` gives install, indexing, training, tuning, final-reproduction, API, and latency commands. `requirements.txt` pins the direct Python dependencies used for the complete pipeline. `DATA_CARD.md` and `MODEL_CARD.md` describe sources, rights, labels, frozen settings, results, and known failures. `CONTRIBUTIONS.md` discloses AI-assistant use and records the two confirmed human authors, Maksym Khramtsov and Oleksandr Buhrii. Their detailed division of work still awaits confirmation and is not invented here.

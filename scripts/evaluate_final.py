@@ -1,5 +1,6 @@
 """One-time evaluation of the frozen section-aware BM25 baseline on retrieval_final."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -17,7 +18,12 @@ def sha256(path):
 
 
 def main():
-    output = RESULTS / "final_retrieval_run.json"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=RESULTS,
+                        help="directory for a separate reproduction; original results are never overwritten")
+    args = parser.parse_args()
+    output_dir = args.output_dir.resolve()
+    output = output_dir / "final_retrieval_run.json"
     if output.exists():
         raise FileExistsError(f"Final evaluation already exists: {output}")
     with QUESTIONS.open(encoding="utf-8-sig", newline="") as stream:
@@ -69,12 +75,14 @@ def main():
                     "answerable_wrongly_refused": sum(p["refused"] for p in positives),
                     "unanswerable_correctly_refused": sum(p["refused"] for p in negatives),
                     "unanswerable_wrongly_answered": sum(not p["refused"] for p in negatives)})
-    RESULTS.mkdir(exist_ok=True)
-    with (RESULTS / "final_retrieval_predictions.csv").open("w", encoding="utf-8", newline="") as stream:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with (output_dir / "final_retrieval_predictions.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=predictions[0])
         writer.writeheader()
         writer.writerows(predictions)
-    run = {"created_utc": datetime.now(timezone.utc).isoformat(), "split": "retrieval_final",
+    run = {"created_utc": datetime.now(timezone.utc).isoformat(),
+           "evaluation_kind": "original" if output_dir == RESULTS.resolve() else "reproduction",
+           "split": "retrieval_final",
            "questions": 30, "answerable": len(positives), "unanswerable": len(negatives),
            "retriever": "SQLite FTS5 BM25", "chunk_strategy": "section_aware",
            "preprocessing": "cleaned passages; OR of unique alphanumeric query terms after stopword removal",

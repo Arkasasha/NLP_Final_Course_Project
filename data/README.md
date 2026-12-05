@@ -1,5 +1,5 @@
 ﻿# Week 1 data workflow
-`passages.csv` holds cleaned text with stable IDs and a section or page reference. Compare fixed-size overlapping chunks and section-aware chunks using separate `chunk_strategy` values. Do not count a document twice because it has multiple chunks.
+`passages_fixed.csv` and `passages_section.csv` hold the two cleaned passage sets with stable IDs and a source PDF page. Do not count a document twice because it has multiple chunks.
 
 `questions.csv` contains 250 AI-drafted, student-reviewed questions, with at least 35 per intent. The first 60 preserve the retrieval worksheet: 30 `retrieval_tune` and 30 reserved `retrieval_final`, including 10 unanswerable questions and 10 deliberate paraphrases required by the brief. The additional 190 use `split=intent_pool` and are linked to a source PDF page and gold passages for both chunking strategies. Those 190 questions have distinct, passage-specific targets recorded in `question_revisions.tsv`. The CSV deliberately has no author column. Student review does not change AI authorship if the assignment specifically requires student-written questions. Do not use the final retrieval split to choose models or thresholds.
 
@@ -27,7 +27,7 @@ Run `.venv\Scripts\python.exe scripts\split_classifier.py` to regenerate `classi
 
 `../results/experiment_log.md` summarizes settings, seeds, metrics, and runtime across completed experiments. `../results/failure_catalog.csv` records categorized retrieval, refusal, and classifier errors with stable question IDs. Regenerate the log and catalog from saved outputs with `.venv\Scripts\python.exe scripts\build_experiment_log.py`.
 
-An independent second labeler for 20 gold passages is required by the brief. Record their labels separately; a self-review does not count as independent agreement. Confirm the solo arrangement with the instructor.
+An independent second labeler for 20 gold passages is required by the brief. Record their labels separately; a self-review does not count as independent agreement. The project has two contributors, but no independent label comparison has been documented yet.
 
 
 
@@ -37,7 +37,7 @@ Run `.venv\Scripts\python.exe scripts\clean_pages.py` from the repository root t
 
 ## Automotive chunking
 
-Run `.venv\Scripts\python.exe scripts\chunk_manuals.py` from the repository root. This reads `cleaned_pages.csv` and writes `passages_fixed.csv` and `passages_section.csv`; the older header-only `passages.csv` is a template and is not used. Both outputs include stable `M###-P####-F/S###` passage IDs, manual IDs, model/year, PDF page, source URL, page ID, and strategy. Passage IDs are reproducible for unchanged input and settings; changing the input or settings can change sequence numbers, so freeze the files before labeling questions.
+Run `.venv\Scripts\python.exe scripts\chunk_manuals.py` from the repository root. This reads `cleaned_pages.csv` and writes `passages_fixed.csv` and `passages_section.csv`. Both outputs include stable `M###-P####-F/S###` passage IDs, manual IDs, model/year, PDF page, source URL, page ID, and strategy. Passage IDs are reproducible for unchanged input and settings; changing the input or settings can change sequence numbers, so freeze the files before labeling questions.
 
 The fixed strategy uses up to 240 whitespace-delimited words per passage with 40 words of overlap, staying within each PDF page. The section-aware strategy detects short heading-like lines, keeps the headings in the passage text, merges short neighboring sections, and caps each passage at 300 words. It also stays within each PDF page for unambiguous citations. Headings are heuristic because the extracted TXT has no reliable font/heading metadata; spot-check them against the original PDFs. Empty extracted pages yield no passages. Both strategies cover all 32,453 nonempty cleaned pages from all 60 manuals. Evaluate retrieval on the same questions, separately for each strategy.
 

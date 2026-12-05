@@ -1,0 +1,13 @@
+# Direct project dependencies, tested with Python 3.11.9 on Windows 10.
+# Transitive dependencies are resolved by pip; see the run artifacts for versions.
+fastapi==0.165.2
+uvicorn==0.55.0
+joblib==1.5.3
+scikit-learn==1.8.0
+numpy==2.2.5
+psutil==7.0.0
+torch==2.11.0
+transformers==5.26.0
+sentence-transformers==6.3.0
+pypdf==6.19.0
+pymupdf==2.2

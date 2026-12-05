@@ -77,7 +77,7 @@ def audit(row, book):
 
 
 if __name__ == "__main__":
-    with (ROOT / "manuals.csv").open(newline="", encoding="utf-8") as stream:
+    with (ROOT.parent / "manuals.csv").open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     with pymupdf.open() as book:
         results = []
@@ -86,7 +86,7 @@ if __name__ == "__main__":
             print(row["id"], row["model"], flush=True)
         book.subset_fonts()
         book.save(ROOT / "comparison.pdf", garbage=4, deflate=True)
-    with (ROOT / "extraction-audit.csv").open("w", newline="", encoding="utf-8") as stream:
+    with (ROOT.parent / "extraction-audit.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=results[0])
         writer.writeheader()
         writer.writerows(results)

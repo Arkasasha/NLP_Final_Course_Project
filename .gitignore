@@ -13,3 +13,4 @@ not_needed/
 models/
 results/dense_cache/
 results/retrieval_assets/
+results/reproductions/

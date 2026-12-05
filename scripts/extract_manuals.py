@@ -35,7 +35,7 @@ def extract(row):
 
 
 if __name__ == "__main__":
-    with (ROOT / "manuals.csv").open(encoding="utf-8", newline="") as stream:
+    with (ROOT.parent / "manuals.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     with ProcessPoolExecutor(max_workers=4) as pool:
         for stem in pool.map(extract, [row for row in rows if not (MANUALS / (row["file_stem"] + ".txt")).exists()]):
