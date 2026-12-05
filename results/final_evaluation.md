@@ -40,6 +40,8 @@ Before final retrieval evaluation, the chosen retriever was SQLite FTS5 BM25 on 
 
 The held-out classifier test was evaluated **earlier**, once with six saved checkpoints (three seeds per method), before this combined report. Its mean macro F1 was **0.631** for TF-IDF and **0.687** for BERT miniature; mean accuracy was **0.648** and **0.705** respectively. Exact values are in `intent_classifier_test_summary.csv`, per-seed metrics in `intent_*_test_metrics.csv`, and the test record in `intent_classifier_run.json`. These results must not be used to revise the frozen choices.
 
+The original tested BERT checkpoint files are not versioned and were overwritten locally by a later validation-only training run. The later CSV outputs are archived separately in `reruns/validation_2026-12-05/`; they are not mixed with the frozen test scores. The current local BERT API checkpoint therefore does not have a claim to the archived held-out test result.
+
 ## Limits
 
 Final retrieval has only five unanswerable examples, and exact-passage matching can count another useful passage on the same page as a miss. The source question authorship and missing independent labeler evidence remain assignment gaps. The original course brief mentions campus policies; this automotive scope relies on the instructor's approval of any topic.

@@ -52,7 +52,7 @@ The refusal score measures keyword match strength; it does not verify whether a 
 
 ## Run the BERT API
 
-The second API uses the fine-tuned BERT miniature intent checkpoint `models/intent_bert_seed_42`, selected by validation macro-F1. It uses the same section-aware BM25 retriever, passages, response format, and refusal threshold as the baseline, so changing APIs changes only the intent classifier.
+The second API uses the fine-tuned BERT miniature intent checkpoint `models/intent_bert_seed_42`, selected in the original validation run. It uses the same section-aware BM25 retriever, passages, response format, and refusal threshold as the baseline. The currently local BERT checkpoint came from a later validation-only rerun and is **not** the exact checkpoint behind the archived held-out test metrics; see [HANDOFF.md](HANDOFF.md) and [the rerun record](results/reruns/validation_2026-12-05/README.md).
 
 ```powershell
 .venv\Scripts\python.exe -m uvicorn api.bert:app --host 127.0.0.1 --port 8001

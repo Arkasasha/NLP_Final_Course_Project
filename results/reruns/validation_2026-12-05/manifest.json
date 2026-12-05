@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-05T15:11:50.299859+00:00",
+  "kind": "validation-only rerun after archived held-out test",
+  "canonical_commit_before_restore": "3e76e93c0163782e2a23bf660bb0875c5e209b57",
+  "files": {
+    "intent_classifier_validation_runs.csv": "db04dc184283aa28420680dae4797296b78d45b69084c59d9e135d637cecd3fe",
+    "intent_classifier_validation_summary.csv": "afcd8c8833c4662ceec7a14f1ee78d1100e44b7f695ca4a8a23fc011addead88",
+    "intent_tfidf_validation_metrics.csv": "8aa2f51ede00c81c33eda5278e55772d4f8ef1041a6f817f3d0e8bb5b4582bbe",
+    "intent_transformer_validation_metrics.csv": "0356ebdba258deaf07c55a1d1d1c2e959b56a1c739be1045fc8224f39f9db4d2",
+    "intent_transformer_validation_predictions.csv": "781a5dad4ebc22712f588ea090b7b427cbab965810a2c915bcb42fe2d48c9fc4"
+  },
+  "local_checkpoint_sha256": {
+    "models/intent_bert_seed_13/model.safetensors": "3c43f6e2e535ce0177b6dedb06ab510e26428ccead79d67352ea120923dc1d67",
+    "models/intent_bert_seed_42/model.safetensors": "5f04548e8620698b640864dcb34cae4286ac61e1b9f83235a43be46fd6656601",
+    "models/intent_bert_seed_87/model.safetensors": "722a397c28676c113fc3d768bd002e4426b8ec292d47f3d483e705e99aeae4e9"
+  }
+}
