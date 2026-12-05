@@ -13,7 +13,7 @@ from collections import Counter
 import pymupdf
 from pypdf import PdfReader
 
-from extract_manuals import EMPTY, ROOT
+from extract_manuals import EMPTY, MANUALS, ROOT
 
 
 def words(text):
@@ -53,9 +53,9 @@ def add_comparison(book, label, page, body):
 
 def audit(row, book):
     stem = row["file_stem"]
-    chunks = re.split(r"^===== PDF page (\d+) =====\n", (ROOT / (stem + ".txt")).read_text(encoding="utf-8"), flags=re.M)
+    chunks = re.split(r"^===== PDF page (\d+) =====\n", (MANUALS / (stem + ".txt")).read_text(encoding="utf-8"), flags=re.M)
     bodies = [b.strip() for b in chunks[2::2]]
-    pdf = ROOT / (stem + ".pdf")
+    pdf = MANUALS / (stem + ".pdf")
     with pymupdf.open(pdf) as doc, pdf.open("rb") as stream:
         count = len(doc)
         assert list(map(int, chunks[1::2])) == list(range(1, count + 1)), stem

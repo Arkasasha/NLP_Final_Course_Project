@@ -33,7 +33,7 @@ An independent second labeler for 20 gold passages is required by the brief. Rec
 
 ## Cleaned automotive pages
 
-Run `.venv\Scripts\python.exe scripts\clean_manuals.py` from the repository root to regenerate `data/cleaned_pages.csv` from the 60 raw TXT files. The script does not change the raw PDF or TXT files. Each row has a stable `M###-P####` page ID, a physical PDF page number, and a source URL ending in `#page=N`. It repairs common encoding artifacts and whitespace, removes repeated page-edge furniture and production lines, and joins only clear line-break hyphenation. Headings, warnings, lists, and table line breaks remain. The `section` field is blank because section detection has not been validated; use the PDF page as the citation. An `unreviewed` page with `needs_pdf_review=false` has not been verified. Consult the PDF for diagrams, control positions, and table relationships.
+Run `.venv\Scripts\python.exe scripts\clean_pages.py` from the repository root to regenerate `data/cleaned_pages.csv` from the 60 raw TXT files. The script does not change the raw PDF or TXT files. Each row has a stable `M###-P####` page ID, a physical PDF page number, and a source URL ending in `#page=N`. It repairs common encoding artifacts and whitespace, removes repeated page-edge furniture and production lines, and joins only clear line-break hyphenation. Headings, warnings, lists, and table line breaks remain. The `section` field is blank because section detection has not been validated; use the PDF page as the citation. An `unreviewed` page with `needs_pdf_review=false` has not been verified. Consult the PDF for diagrams, control positions, and table relationships.
 
 ## Automotive chunking
 

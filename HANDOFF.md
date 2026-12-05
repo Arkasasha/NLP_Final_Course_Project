@@ -12,6 +12,8 @@ The top-level validation and held-out test CSVs, `experiment_log.md`, and `final
 
 The current passage CSV hashes also differ from those in the old dense tuning run. New local E5 embeddings match the current corpus, but the old E5 metrics describe an earlier corpus version; rerun the tuning comparison before directly comparing those old numbers to current BM25 numbers.
 
+Two cleaning stages are kept after merging the remote clean-script work: `scripts/clean_manuals.py` creates the page-marked UTF-8 files in `data/automotive/clean_txts/` from PDFs (requires PyMuPDF), while `scripts/clean_pages.py` builds `data/cleaned_pages.csv` from the raw extracted TXT files in `data/automotive/manuals/` using only the standard library. The prepared passage CSVs and final evaluation are unchanged by this merge.
+
 ## Start the baseline from a fresh clone
 
 ```powershell
