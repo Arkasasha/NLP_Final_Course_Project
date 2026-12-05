@@ -2,7 +2,7 @@
 
 Solo project for FMISB21501 Text and Natural Language Processing. The assistant retrieves cited passages from automotive manuals, classifies question intent, and refuses questions when the retrieval score falls below a tuned threshold.
 
-Week 1 setup and tasks are in [WEEK1.md](WEEK1.md). Data schemas are in [data/README.md](data/README.md). Evaluation results are in [results/](results/).
+Week 1 and Week 2 evidence and the final evaluation are in [results/final_evaluation.md](results/final_evaluation.md). Data schemas are in [data/README.md](data/README.md).
 
 The baseline API uses section-aware passages, SQLite FTS5 BM25 retrieval, the TF-IDF plus logistic regression intent model (seed 87, selected by validation macro-F1), and the refusal threshold tuned on the retrieval tuning split. It runs on a CPU.
 

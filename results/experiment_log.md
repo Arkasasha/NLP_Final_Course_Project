@@ -1,6 +1,6 @@
 # Experiment log and failure list
 
-This log summarizes completed experiments. The machine-readable `experiment_log.csv` has **19 run rows**, each with settings, seed (when applicable), metrics, runtime scope, and a link to the original result artifact. Regenerate it with `.venv\Scripts\python.exe scripts\build_experiment_log.py`. All retrieval and refusal decisions use only `retrieval_tune`; `retrieval_final` remains unused. Intent classification uses the document-grouped 177/38/35 train/validation/test split from the 250-question dataset. Its held-out test set was evaluated after model settings were fixed.
+This log summarizes tuning experiments. The machine-readable `experiment_log.csv` has **19 run rows**, each with settings, seed (when applicable), metrics, runtime scope, and a link to the original result artifact. Regenerate it with `.venv\Scripts\python.exe scripts\build_experiment_log.py`. Retrieval and refusal choices used only `retrieval_tune`; the later one-time `retrieval_final` evaluation is documented in `final_evaluation.md`. Intent classification uses the document-grouped 177/38/35 train/validation/test split from the 250-question dataset. Its held-out test set was evaluated after model settings were fixed.
 
 ## Retrieval experiments
 

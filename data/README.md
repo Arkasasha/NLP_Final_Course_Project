@@ -1,4 +1,4 @@
-# Week 1 data workflow
+﻿# Week 1 data workflow
 `passages.csv` holds cleaned text with stable IDs and a section or page reference. Compare fixed-size overlapping chunks and section-aware chunks using separate `chunk_strategy` values. Do not count a document twice because it has multiple chunks.
 
 `questions.csv` contains 250 AI-drafted, student-reviewed questions, with at least 35 per intent. The first 60 preserve the retrieval worksheet: 30 `retrieval_tune` and 30 reserved `retrieval_final`, including 10 unanswerable questions and 10 deliberate paraphrases required by the brief. The additional 190 use `split=intent_pool` and are linked to a source PDF page and gold passages for both chunking strategies. Those 190 questions have distinct, passage-specific targets recorded in `question_revisions.tsv`. The CSV deliberately has no author column. Student review does not change AI authorship if the assignment specifically requires student-written questions. Do not use the final retrieval split to choose models or thresholds.
@@ -13,15 +13,15 @@ Run `.venv\Scripts\python.exe scripts\split_classifier.py` to regenerate `classi
 
 ## Preprocessing comparison
 
-`../results/preprocessing_experiment.md` records an English-language hypothesis and a controlled stopword comparison using only classifier training and validation questions. Regenerate its category scores with `.venv\Scripts\python.exe scripts\compare_preprocessing.py`; the held-out classifier test split remains unused.
+`../results/final_evaluation.md` records an English-language hypothesis and a controlled stopword comparison using only classifier training and validation questions. Regenerate its category scores with `.venv\Scripts\python.exe scripts\compare_preprocessing.py`; the held-out classifier test split was not used for preprocessing selection.
 
 ## Dense retrieval comparison
 
-`../results/dense_retrieval_comparison.md` compares multilingual E5 small with the BM25 baseline on the same retrieval-tuning questions and both full passage corpora. The encoder uses the model-required `query: ` and `passage: ` prefixes. The final retrieval split remains reserved.
+`../results/final_evaluation.md` compares multilingual E5 small with the BM25 baseline on the same retrieval-tuning questions and both full passage corpora. The encoder uses the model-required `query: ` and `passage: ` prefixes. The final retrieval split was evaluated once after tuning.
 
 ## Intent classifier comparison
 
-`../results/intent_classifier_comparison.md` compares TF-IDF plus logistic regression with a small fine-tuned BERT model on the 250-question document-grouped dataset. Both methods use three seeds and the same train, validation, and held-out test rows. The test set has now been evaluated; do not use its scores to change training settings.
+`../results/final_evaluation.md` compares TF-IDF plus logistic regression with a small fine-tuned BERT model on the 250-question document-grouped dataset. Both methods use three seeds and the same train, validation, and held-out test rows. The test set has now been evaluated; do not use its scores to change training settings.
 
 ## Experiment log and failure analysis
 
@@ -45,4 +45,3 @@ The fixed strategy uses up to 240 whitespace-delimited words per passage with 40
 ## Retrieval evaluation worksheet
 
 `retrieval_question_worksheet.csv` now contains 60 AI-authored draft questions: 30 `retrieval_tune`, 30 `retrieval_final`, 10 unanswerable, and 10 paraphrases. It is balanced across the seven agreed automotive intents. The 50 answerable rows have a gold PDF page plus a passage ID from each of `passages_fixed.csv` and `passages_section.csv`; each evidence phrase was checked against both passage sets and the original PDF text. The 10 unanswerable rows have blank gold fields because they ask for live or personal vehicle information absent from static manuals. Paraphrases link to an answerable question in the same split. These drafts do not satisfy the project plan requirement for student-written evaluation questions: rewrite and verify them yourself before claiming that requirement is met. Freeze the final split before choosing retrieval settings; do not use final questions for tuning.
-

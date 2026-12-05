@@ -1,0 +1,87 @@
+# Automotive manuals: Week 1, Week 2, and final evaluation
+
+## Scope and data (Week 1)
+
+The working language is English. The collection contains 60 public automotive owner manuals, documented in `../data/manuals.csv` with source URLs and in `../data/rights_review.csv` with reuse notes. Original PDFs are retained; cleaned text and stable page/passage IDs are described in `../data/README.md`. The two chunk sets are `../data/passages_fixed.csv` (55,144 passages) and `../data/passages_section.csv` (51,542 passages). The seven intent categories and 250 source-linked questions are in `../data/questions.csv`. The first 60 questions form 30 retrieval tuning and 30 final questions, with 10 unanswerable questions and 10 paraphrases overall.
+
+The questions were AI-drafted and reviewed by the student. The brief asks for student-authored evaluation questions, so review alone does not establish that requirement. Independent labeling of 20 gold passages has not been documented; this must be disclosed to the instructor, not presented as independent agreement.
+
+## Tuning experiments (Week 1 and Week 2)
+
+All retrieval comparisons used the same 30 `retrieval_tune` questions. Recall and MRR use the 25 answerable questions and exact gold passage IDs.
+
+| Retriever | Chunks | Recall@1 | Recall@3 | Recall@5 | MRR |
+|---|---|---:|---:|---:|---:|
+| BM25 | Fixed overlap | 0.24 | 0.64 | 0.72 | 0.453 |
+| BM25 | Section-aware | 0.24 | 0.72 | **0.76** | **0.482** |
+| Multilingual E5 small | Fixed overlap | 0.12 | 0.28 | 0.36 | 0.249 |
+| Multilingual E5 small | Section-aware | 0.24 | 0.48 | 0.48 | 0.383 |
+
+BM25 uses SQLite FTS5 with Porter stemming and weighted model, year, section, and passage text. E5 uses pinned revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, normalized vectors, and the required `query: ` and `passage: ` prefixes. Raw results and runtimes are in `retrieval_tuning_comparison.csv` and `experiment_log.csv`.
+
+The preprocessing hypothesis was that keeping English stopwords would improve intent classification. With the same 177 training and 38 validation questions and a fixed Naive Bayes classifier, removing stopwords instead raised validation macro F1 from 0.656 to 0.698. Detailed scores are in `preprocessing_comparison.csv`.
+
+The classifier split groups questions by source manual: 177 train, 38 validation, 35 held-out test. The near-duplicate screening output is `classifier_cross_split_near_duplicates.csv`; intent counts are in `classifier_category_counts.csv`. TF-IDF plus logistic regression and fine-tuned BERT miniature were compared using seeds 13, 42, and 87. Mean validation macro F1 was 0.701 for TF-IDF and 0.672 for BERT. Settings and seed-level measurements are in `intent_classifier_run.json`, `intent_classifier_validation_summary.csv`, and `experiment_log.csv`.
+
+The refusal rule answers when the top BM25 section-aware score is at least **21.306870963924382**. This threshold was selected on `retrieval_tune` only: 23/25 answerable questions accepted and 4/5 unanswerable questions correctly refused. The complete candidate table is `refusal_threshold_sweep.csv`; the selection record is `refusal_tuning_run.json`. A match score does not verify answer correctness.
+
+The categorized failure list is `failure_catalog.csv`, with counts in `failure_summary.csv` and classifier confusion counts in `classifier_confusion_summary.csv`. The machine-readable experiment log records settings, seed, metrics, and runtime in `experiment_log.csv`; `experiment_log.md` provides the detailed analysis. The running baseline is documented in `../README.md`: `POST /ask` returns ranked passages, scores, PDF links, intent, and refusal status.
+
+## Frozen choices and final evaluation (Task 17)
+
+Before final retrieval evaluation, the chosen retriever was SQLite FTS5 BM25 on **section-aware** chunks, using the cleaned English text, Porter tokenizer, query stopword removal, OR query terms, and column weights `(0, 0, 3.0, 1.5, 1.5, 1.0)`. The refusal threshold remained **21.306870963924382**. No choice was tuned on the 30 `retrieval_final` questions. Input hashes, settings, runtime, and metrics are in `final_retrieval_run.json`; question-level output is in `final_retrieval_predictions.csv`. `python -m scripts.evaluate_final` refuses to overwrite an existing final run.
+
+| Final retrieval metric | Result |
+|---|---:|
+| Recall@1 / @3 / @5 | 0.36 / 0.44 / 0.72 |
+| MRR | 0.475 |
+| Answerable accepted / wrongly refused | 22 / 3 of 25 |
+| Unanswerable correctly refused / wrongly accepted | 3 / 2 of 5 |
+
+The held-out classifier test was evaluated **earlier**, once with six saved checkpoints (three seeds per method), before this combined report. Its mean macro F1 was **0.631** for TF-IDF and **0.687** for BERT miniature; mean accuracy was **0.648** and **0.705** respectively. Exact values are in `intent_classifier_test_summary.csv`, per-seed metrics in `intent_*_test_metrics.csv`, and the test record in `intent_classifier_run.json`. These results must not be used to revise the frozen choices.
+
+## Limits
+
+Final retrieval has only five unanswerable examples, and exact-passage matching can count another useful passage on the same page as a miss. The source question authorship and missing independent labeler evidence remain assignment gaps. The original course brief mentions campus policies; this automotive scope relies on the instructor's approval of any topic.
+
+## Task 18: final metrics and classification errors
+
+The final retrieval metrics are Recall@1 **0.36**, Recall@3 **0.44**, Recall@5 **0.72**, and MRR **0.475**, over the 25 answerable final questions. The 5 unanswerable questions are assessed separately by the refusal counts above. Held-out classifier macro F1 averaged over seeds 13, 42, and 87 is **0.631 ± 0.015** for TF-IDF and **0.687 ± 0.036** for BERT miniature (population standard deviation). The class-level details and confusion matrices below use **seed 42 only**, so they describe 35 distinct test questions rather than counting the same questions three times.
+
+| Actual class | Support | TF-IDF precision | TF-IDF recall | BERT precision | BERT recall |
+|---|---:|---:|---:|---:|---:|
+| Comfort/access | 5 | 1.000 | 0.600 | 0.800 | 0.800 |
+| Controls/driving | 4 | 0.500 | 0.250 | 0.500 | 0.750 |
+| Infotainment/connectivity | 6 | 1.000 | 0.833 | 0.833 | 0.833 |
+| Maintenance/service | 5 | 0.375 | 0.600 | 0.333 | 0.200 |
+| Safety/driver assistance | 4 | 0.667 | 1.000 | 1.000 | 0.750 |
+| Specifications/capacities | 5 | 1.000 | 0.400 | 0.667 | 0.400 |
+| Warnings/troubleshooting | 6 | 0.556 | 0.833 | 0.556 | 0.833 |
+
+The matrices use rows as actual classes and columns as predictions, in this order: CA = comfort/access, CD = controls/driving, IC = infotainment/connectivity, MS = maintenance/service, SA = safety/driver assistance, SC = specifications/capacities, WT = warnings/troubleshooting.
+
+**TF-IDF, seed 42**
+
+| Actual / predicted | CA | CD | IC | MS | SA | SC | WT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CA | 3 | 0 | 0 | 0 | 2 | 0 | 0 |
+| CD | 0 | 1 | 0 | 2 | 0 | 0 | 1 |
+| IC | 0 | 1 | 5 | 0 | 0 | 0 | 0 |
+| MS | 0 | 0 | 0 | 3 | 0 | 0 | 2 |
+| SA | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| SC | 0 | 0 | 0 | 2 | 0 | 2 | 1 |
+| WT | 0 | 0 | 0 | 1 | 0 | 0 | 5 |
+
+**BERT miniature, seed 42**
+
+| Actual / predicted | CA | CD | IC | MS | SA | SC | WT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CA | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| CD | 0 | 3 | 0 | 0 | 0 | 0 | 1 |
+| IC | 0 | 1 | 5 | 0 | 0 | 0 | 0 |
+| MS | 0 | 1 | 0 | 1 | 0 | 1 | 2 |
+| SA | 0 | 0 | 0 | 0 | 3 | 0 | 1 |
+| SC | 1 | 0 | 0 | 2 | 0 | 2 | 0 |
+| WT | 0 | 0 | 1 | 0 | 0 | 0 | 5 |
+
+Across all three BERT test seeds, the three most frequent confusion types are **maintenance/service → warnings/troubleshooting** (5 predictions, 2 distinct questions), **controls/driving → warnings/troubleshooting** (3 predictions, 1 question), and **maintenance/service → controls/driving** (3 predictions, 1 question). The latter two tie with **warnings/troubleshooting → infotainment/connectivity** (3 predictions, 1 question). These counts reuse the same 35 questions across seeds; they are not independent cases. Full counts and question IDs are in `classifier_confusion_summary.csv`.

@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-05T14:06:45.245452+00:00",
+  "split": "retrieval_final",
+  "questions": 30,
+  "answerable": 25,
+  "unanswerable": 5,
+  "retriever": "SQLite FTS5 BM25",
+  "chunk_strategy": "section_aware",
+  "preprocessing": "cleaned passages; OR of unique alphanumeric query terms after stopword removal",
+  "column_weights": [
+    0,
+    0,
+    3.0,
+    1.5,
+    1.5,
+    1.0
+  ],
+  "threshold": 21.306870963924382,
+  "corpus_passages": 51542,
+  "inputs_sha256": {
+    "data\\retrieval_question_worksheet.csv": "905a5ea76ed975d47845abd766934508daeec7bcd05d9a1584884ce72793f639",
+    "data\\passages_section.csv": "76dc1073162167cc365b879517f562a0d29e31c5f4f8ef54d887e4532a30879f",
+    "results\\refusal_tuning_run.json": "0163162e82d6d1b5649691f98c60cb4dd32b996a876153b918f8327fba4f5248"
+  },
+  "metrics": {
+    "recall_at_1": 0.36,
+    "recall_at_3": 0.44,
+    "recall_at_5": 0.72,
+    "mrr": 0.4751117475904709,
+    "answerable_answered": 22,
+    "answerable_wrongly_refused": 3,
+    "unanswerable_correctly_refused": 3,
+    "unanswerable_wrongly_answered": 2
+  },
+  "runtime_seconds": 8.946
+}
