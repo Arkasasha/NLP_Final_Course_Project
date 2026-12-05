@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import sqlite3
 import tempfile
 from contextlib import asynccontextmanager
@@ -56,6 +57,28 @@ class AskResponse(BaseModel):
     evidence_score: float
     refusal_threshold: float
     passages: list[Passage]
+    best_passage: Passage | None
+    key_sentence: str | None
+    highlighted_text: str | None
+
+
+def highlight_key_sentence(question: str, passage_text: str) -> tuple[str | None, str | None]:
+    """Select a sentence copied from the passage, using query-term overlap."""
+    normalized = re.sub(r"\s+", " ", passage_text).strip()
+    blocks = [re.sub(r"\s+", " ", block).strip()
+              for block in re.split(r"\n\s*\n", passage_text) if block.strip()]
+    sentences = [s.strip() for block in blocks
+                 for s in re.split(r"(?<=[.!?])\s+", block) if s.strip()]
+    candidates = [s for s in sentences if len(s) >= 25] or sentences
+    if not candidates:
+        return None, None
+    terms = set(re.findall(r"[a-z0-9]+", query_terms(question).lower()))
+    def score(sentence: str) -> tuple[int, float]:
+        words = re.findall(r"[a-z0-9]+", sentence.lower())
+        overlap = len(terms.intersection(words))
+        return overlap, overlap / max(len(words), 1)
+    sentence = max(candidates, key=score)
+    return sentence, normalized.replace(sentence, f"**{sentence}**", 1)
 
 
 @asynccontextmanager
@@ -73,8 +96,11 @@ async def retrieval_lifespan(app: FastAPI):
     app.state.metadata = metadata
     with tempfile.TemporaryDirectory(prefix="automotive-api-bm25-") as temporary:
         db_path = Path(temporary) / "passages.db"
-        with sqlite3.connect(db_path) as connection:
+        connection = sqlite3.connect(db_path)
+        try:
             count, _ = build_index(connection, PASSAGES)
+        finally:
+            connection.close()
         app.state.db_path = db_path
         app.state.passage_count = count
         yield
@@ -122,7 +148,8 @@ def make_response(service: FastAPI, request: AskRequest, intent: str,
             f"bm25(passages,{weights}) AS bm25_score "
             "FROM passages WHERE passages MATCH ? ORDER BY bm25_score LIMIT ?"
         )
-        with sqlite3.connect(service.state.db_path) as connection:
+        connection = sqlite3.connect(service.state.db_path)
+        try:
             for rank, (passage_id, page_id, model, year, section, passage_text, raw_score) in enumerate(
                 connection.execute(sql, (expression, request.top_k)), 1
             ):
@@ -132,12 +159,27 @@ def make_response(service: FastAPI, request: AskRequest, intent: str,
                     source_id=source_id, model=model, year=year, section=section,
                     page=page, text=passage_text, score=-raw_score, source_url=source_url,
                 ))
+        finally:
+            connection.close()
 
     evidence_score = passages[0].score if passages else 0.0
     refused = evidence_score < service.state.threshold
+    best_passage = None
+    key_sentence = highlighted_text = None
+    if passages and not refused:
+        terms = set(re.findall(r"[a-z0-9]+", query_terms(request.question).lower()))
+        candidates = [(passage, *highlight_key_sentence(request.question, passage.text))
+                      for passage in passages]
+        best_passage, key_sentence, highlighted_text = max(
+            candidates,
+            key=lambda item: (len(terms & set(re.findall(r"[a-z0-9]+", (item[1] or "").lower()))),
+                              item[0].score),
+        )
     return AskResponse(
         question=request.question, intent=intent, intent_confidence=intent_confidence,
         refused=refused, refusal_message=REFUSAL_MESSAGE if refused else None,
         evidence_score=evidence_score, refusal_threshold=service.state.threshold,
         passages=passages,
+        best_passage=best_passage, key_sentence=key_sentence,
+        highlighted_text=highlighted_text,
     )

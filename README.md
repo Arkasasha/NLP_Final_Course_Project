@@ -23,7 +23,7 @@ Send a question:
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask -ContentType application/json -Body '{"question":"On my 2024 Mazda3, does using the rear washer also move the rear wiper?","top_k":5}'
 ```
 
-`POST /ask` returns the predicted intent and confidence, ranked passage text with BM25 evidence scores and PDF page links, the top evidence score and refusal threshold, and a refusal message when the score is too low. `GET /health` reports whether the index has loaded. API documentation is at `http://127.0.0.1:8000/docs`.
+`POST /ask` returns the predicted intent and confidence, ranked passage text with BM25 evidence scores and PDF page links, the top evidence score and refusal threshold, and a refusal message when the score is too low. Its extractive answer fields are `best_passage`, `key_sentence`, and `highlighted_text` (the selected sentence wrapped in `**`); they are `null` on refusal. The answer sentence is copied from a retrieved passage, never generated. `GET /health` reports whether the index has loaded. API documentation is at `http://127.0.0.1:8000/docs`.
 
 The refusal score measures keyword match strength; it does not verify whether a passage answers the question. The tuned threshold can refuse answerable questions or accept unsupported ones.
 

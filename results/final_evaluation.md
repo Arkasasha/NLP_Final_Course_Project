@@ -44,6 +44,10 @@ The held-out classifier test was evaluated **earlier**, once with six saved chec
 
 Final retrieval has only five unanswerable examples, and exact-passage matching can count another useful passage on the same page as a miss. The source question authorship and missing independent labeler evidence remain assignment gaps. The original course brief mentions campus policies; this automotive scope relies on the instructor's approval of any topic.
 
+## Task 19: extractive answer
+
+The baseline and BERT APIs share an extractive answer layer. From the top retrieved passages, it chooses the passage with the strongest question-term overlap in a candidate sentence, then returns that passage, the selected sentence, and its text with the sentence marked in `**bold**`. On refusal, all three answer fields are `null`. The full ranked list, source PDF links, and scores remain available. This is a deterministic text selection method, not a generative answer; relevance is heuristic and should be checked against the linked manual. For the Mazda3 rear-washer example, it selects PDF page 208 and the sentence stating that the washer sprays fluid and the wiper operates.
+
 ## Task 18: final metrics and classification errors
 
 The final retrieval metrics are Recall@1 **0.36**, Recall@3 **0.44**, Recall@5 **0.72**, and MRR **0.475**, over the 25 answerable final questions. The 5 unanswerable questions are assessed separately by the refusal counts above. Held-out classifier macro F1 averaged over seeds 13, 42, and 87 is **0.631 ± 0.015** for TF-IDF and **0.687 ± 0.036** for BERT miniature (population standard deviation). The class-level details and confusion matrices below use **seed 42 only**, so they describe 35 distinct test questions rather than counting the same questions three times.
