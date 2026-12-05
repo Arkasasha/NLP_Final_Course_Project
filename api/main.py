@@ -4,21 +4,32 @@ import csv
 import json
 import re
 import sqlite3
-import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import joblib
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
-from scripts.evaluate_bm25 import WEIGHTS, build_index, query_terms
+from scripts.evaluate_bm25 import WEIGHTS, query_terms
+from scripts.build_retrieval_index import ensure_index
 
 ROOT = Path(__file__).resolve().parents[1]
 PASSAGES = ROOT / "data" / "passages_section.csv"
 MODEL = ROOT / "models" / "intent_tfidf_seed_87.joblib"
 CALIBRATION = ROOT / "results" / "refusal_tuning_run.json"
 REFUSAL_MESSAGE = "I couldn't find enough evidence in the manuals to answer this question."
+STATIC = Path(__file__).resolve().parent / "static"
+
+
+def register_frontend(service: FastAPI) -> None:
+    service.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+    @service.get("/", include_in_schema=False)
+    def home():
+        return FileResponse(STATIC / "index.html")
 
 
 class AskRequest(BaseModel):
@@ -94,16 +105,10 @@ async def retrieval_lifespan(app: FastAPI):
         for row in csv.DictReader(stream):
             metadata[row["passage_id"]] = (row["source_id"], int(row["page"]), row["source_url"])
     app.state.metadata = metadata
-    with tempfile.TemporaryDirectory(prefix="automotive-api-bm25-") as temporary:
-        db_path = Path(temporary) / "passages.db"
-        connection = sqlite3.connect(db_path)
-        try:
-            count, _ = build_index(connection, PASSAGES)
-        finally:
-            connection.close()
-        app.state.db_path = db_path
-        app.state.passage_count = count
-        yield
+    db_path, count = ensure_index()
+    app.state.db_path = db_path
+    app.state.passage_count = count
+    yield
 
 
 @asynccontextmanager
@@ -118,6 +123,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Automotive Manual Assistant", lifespan=lifespan)
+register_frontend(app)
 
 
 @app.get("/health")

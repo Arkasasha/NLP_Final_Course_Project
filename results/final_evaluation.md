@@ -114,3 +114,11 @@ The 22 wrong answers are categorized once each:
 | Wrong dashboard indicator | 1 | RQ047 |
 
 **Fix tried and measured effect.** The extractive layer's sentence-overlap reranking selects an answer passage from the top five BM25 results instead of automatically citing rank 1. On the 23 **answered, answerable tuning** questions, exact gold-passage selection increased from **5/23** for BM25 rank 1 to **8/23** for sentence reranking, a net gain of 3 questions. One previously correct question was lost, so the change is not uniformly better. Question-level before/after results are in `extractive_reranking_tuning_comparison.csv`. This diagnostic uses only `retrieval_tune`; it does not revise the frozen retriever or threshold using final questions. Exact gold ID is a proxy for useful support, not a direct measure of answer correctness. The final ratings above expose remaining problems and were not used to tune another fix.
+
+## Task 21: saved assets and front end
+
+`scripts/build_retrieval_index.py` persists the selected section-aware SQLite FTS5 index and a source-hash manifest under `results/retrieval_assets/`. The API validates and reuses the saved index on startup, rebuilding only when the passage CSV changes. `scripts/build_dense_embeddings.py` persists the pinned E5 embeddings for both passage sets under `results/dense_cache/`, with source hashes and resumable progress records. Both artifact directories are ignored by Git and can be recreated using the commands in `../README.md`. The active API remains BM25; E5 embeddings are retained for the dense retrieval experiment.
+
+The current passage CSV hashes differ from those recorded by the earlier `dense_tuning_run.json`; the saved embeddings reflect the current corpus, while the old dense metrics reflect an earlier version. Rerun the dense tuning comparison before directly comparing those old numbers to current BM25 results.
+
+The baseline and BERT APIs serve a small page at `/`. It calls `/ask`, shows the extracted answer and source PDF, lists ranked passages, and keeps a prominent **Not official advice** notice visible above the form.

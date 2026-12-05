@@ -1,4 +1,5 @@
 .venv/
+.deps/
 __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
@@ -11,3 +12,4 @@ __pycache__/
 not_needed/
 models/
 results/dense_cache/
+results/retrieval_assets/

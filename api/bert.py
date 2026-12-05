@@ -6,7 +6,7 @@ import torch
 from fastapi import FastAPI
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from api.main import AskRequest, AskResponse, ROOT, make_response, retrieval_lifespan
+from api.main import AskRequest, AskResponse, ROOT, make_response, register_frontend, retrieval_lifespan
 
 MODEL = ROOT / "models" / "intent_bert_seed_42"
 MAX_LENGTH = 96  # Same length used for training and held-out evaluation.
@@ -26,6 +26,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Automotive Manual Assistant — BERT", lifespan=lifespan)
+
+
+register_frontend(app)
 
 
 @app.get("/health")

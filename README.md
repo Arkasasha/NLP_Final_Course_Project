@@ -6,6 +6,27 @@ Week 1 and Week 2 evidence and the final evaluation are in [results/final_evalua
 
 The baseline API uses section-aware passages, SQLite FTS5 BM25 retrieval, the TF-IDF plus logistic regression intent model (seed 87, selected by validation macro-F1), and the refusal threshold tuned on the retrieval tuning split. It runs on a CPU.
 
+## Saved retrieval assets and web page
+
+Build the persistent BM25 index from the cleaned passage CSV:
+
+```powershell
+python -m scripts.build_retrieval_index
+```
+
+The index is saved in `results/retrieval_assets/bm25_section.db`, with a manifest containing the passage-file SHA-256, tokenizer, column weights, and passage count. The API reuses it on later starts and rebuilds it if the passage CSV changes. This local artifact is ignored by Git because it is about 110 MB; the command reproduces it from tracked data.
+
+To save the E5 embeddings for both passage sets used in the dense-retrieval experiment:
+
+```powershell
+python -m pip install -r requirements-dense.txt
+python -m scripts.build_dense_embeddings --strategy both
+```
+
+The embeddings are saved as `results/dense_cache/section.npy` and `fixed.npy`, with JSON manifests containing the pinned E5 revision, passage-file hash, vector dimensions, and completed batch count. The command resumes interrupted encoding. These large local artifacts are ignored by Git. The running API uses the saved BM25 index; it does not load E5 embeddings.
+
+The current passage CSV hashes differ from the hashes recorded in the earlier `results/dense_tuning_run.json`. These new embeddings match the current corpus; the old dense tuning metrics describe an earlier corpus version and should be rerun before making a direct comparison with current BM25 results.
+
 ## Run the baseline API
 
 From the repository root, activate the virtual environment and install the API dependencies if needed:
@@ -15,7 +36,9 @@ From the repository root, activate the virtual environment and install the API d
 .venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-The trained model file `models/intent_tfidf_seed_87.joblib`, `data/passages_section.csv`, and `results/refusal_tuning_run.json` must exist. If the model is missing, run `scripts/train_intent_classifiers.py` first. The BM25 index is built when the server starts.
+The trained model file `models/intent_tfidf_seed_87.joblib`, `data/passages_section.csv`, and `results/refusal_tuning_run.json` must exist. If the model is missing, run `python scripts/train_intent_classifiers.py --model tfidf` first. The BM25 index is built and saved on the first server start if it is missing.
+
+Open `http://127.0.0.1:8000/` for the simple web page. It shows the extracted answer, cited PDF page, ranked passages, and a visible notice that answers are not official advice.
 
 Send a question:
 
