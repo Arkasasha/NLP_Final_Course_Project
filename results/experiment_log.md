@@ -24,6 +24,22 @@ The preprocessing comparison holds a lowercase-unigram multinomial Naive Bayes m
 
 The refusal sweep uses BM25 section-aware top-passage score `-bm25` and selects threshold **21.3069** by balanced answerability accuracy on 25 answerable and five unanswerable tuning questions. It answers 24, refuses six, correctly refuses four, wrongly refuses two answerable questions, and wrongly answers one unanswerable question. Balanced accuracy is **0.86**; the index, scoring, and threshold sweep took **3.318 s**. The full threshold table is in `refusal_threshold_sweep.csv`.
 
+### Refusal threshold analysis
+
+The API answers only when the highest ranked passage has `-bm25 >= 21.306870963924382`. The threshold controls the balance between accepting answerable questions and refusing unsupported ones. These counts come from the **30 retrieval tuning questions**, not the reserved final set:
+
+| Threshold | Answered | Refused | Answerable answered / 25 | Unanswerable correctly refused / 5 | Balanced accuracy |
+|---:|---:|---:|---:|---:|---:|
+| 16.289 | 30 | 0 | 25 | 0 | 0.50 |
+| 20.311 | 27 | 3 | 24 | 2 | 0.68 |
+| **21.307 (selected)** | **24** | **6** | **23** | **4** | **0.86** |
+| 21.934 | 22 | 8 | 21 | 4 | 0.82 |
+| 27.557 | 10 | 20 | 10 | 5 | 0.70 |
+
+At the selected threshold, **2/25 answerable questions are wrongly refused** (`RQ003`, `RQ016`) and **1/5 unanswerable questions is wrongly accepted** (`RQ019`). Refusal precision is **4/6 = 0.667** and refusal recall is **4/5 = 0.800**. The small set of five unanswerable tuning questions makes these estimates sensitive to individual examples.
+
+An additional manual API check asked, “On my 2024 Mazda3, is there a cruise control?” The endpoint predicted `controls_driving` and refused because its top score **15.1949** is below **21.3069**, although returned passage `M001-P0326-S001` (rank 4; score **14.3144**) explains how to turn on and set cruise control. This is an observed **false refusal for the manual-feature question**; it is outside the 30-question tuning set and is not included in the counts above. The manual passage does not establish whether a particular vehicle has the feature installed. The example shows that a top-passage keyword score can miss useful evidence farther down the ranking. The threshold remains unchanged pending evaluation on appropriately labeled additional questions; the reserved final set must not be used to tune it.
+
 ## Intent classification experiments log
 
 Each method has seeds **13, 42, 87** on identical source-grouped rows. TF-IDF uses lowercased word unigrams/bigrams, the chosen stopword removal, sublinear TF, and SAGA logistic regression (`C=1`). BERT miniature is a two-layer, 4.39-million-parameter pretrained model fine-tuned with 96-token inputs, AdamW, learning rate `3e-4`, batch size 16, and 20 epochs. Per-seed metrics and exact settings are in `experiment_log.csv` and `intent_classifier_run.json`.
