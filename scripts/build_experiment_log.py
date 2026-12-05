@@ -80,6 +80,19 @@ def build_log():
             {"accuracy": float(first["accuracy"]), "macro_f1": float(first["macro_f1"])},
             float(first["runtime_seconds"]), "fit plus validation prediction",
             "results/preprocessing_comparison.csv"))
+    retrieval_preprocessing_path = RESULTS / "retrieval_preprocessing_run.json"
+    if retrieval_preprocessing_path.exists():
+        retrieval_preprocessing = read_json(retrieval_preprocessing_path)
+        for metric in read_csv(RESULTS / "retrieval_preprocessing_comparison.csv"):
+            choice = metric["preprocessing"]
+            rows.append(log_row(
+                "retrieval_preprocessing_post_final", "BM25", choice, "retrieval_tune", "",
+                {**retrieval_preprocessing["controlled_settings"],
+                 "changed_choice": retrieval_preprocessing["changed_choice"],
+                 "post_final_diagnostic": True},
+                {key: float(metric[key]) for key in ("recall_at_1", "recall_at_3", "recall_at_5", "mrr")},
+                float(metric["search_seconds"]), "30-query search; index already built",
+                "results/retrieval_preprocessing_run.json"))
     refusal = read_json(RESULTS / "refusal_tuning_run.json")
     rows.append(log_row(
         "refusal", "BM25", "section_aware", "retrieval_tune", "",

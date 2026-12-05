@@ -1,0 +1,13 @@
+{
+  "questions": 20,
+  "labeling_procedure": "reviewed_proposals",
+  "annotators": [
+    "Oleksandr"
+  ],
+  "exact_passage_agreement": 18,
+  "exact_passage_agreement_pct": 90.0,
+  "same_page_agreement": 18,
+  "same_page_agreement_pct": 90.0,
+  "disagreements": 2,
+  "adjudicated_disagreements": 2
+}

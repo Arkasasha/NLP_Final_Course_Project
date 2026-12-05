@@ -1,0 +1,13 @@
+{
+  "questions": 20,
+  "labeling_procedure": "ai_assisted",
+  "annotators": [
+    "AI assistant (Oleksandr-approved assistance)"
+  ],
+  "exact_passage_agreement": 19,
+  "exact_passage_agreement_pct": 95.0,
+  "same_page_agreement": 19,
+  "same_page_agreement_pct": 95.0,
+  "disagreements": 1,
+  "adjudicated_disagreements": 1
+}

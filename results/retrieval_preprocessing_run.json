@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-05T20:55:54.148093+00:00",
+  "purpose": "post-final diagnostic of required retrieval preprocessing ablation; not model selection",
+  "hypothesis": "Removing common English query words improves exact-passage retrieval by reducing generic matches",
+  "scored_split": "retrieval_tune",
+  "final_split_used": false,
+  "controlled_settings": {
+    "retriever": "SQLite FTS5 BM25",
+    "chunk_strategy": "section_aware",
+    "tokenizer": "porter unicode61",
+    "column_weights": [
+      0,
+      0,
+      3.0,
+      1.5,
+      1.5,
+      1.0
+    ],
+    "query": "OR of unique alphanumeric tokens of length >1",
+    "corpus_passages": 51542,
+    "gold_match": "exact passage ID"
+  },
+  "changed_choice": "remove versus keep the fixed English query stopword list",
+  "inputs_sha256": {
+    "data/retrieval_question_worksheet.csv": "905a5ea76ed975d47845abd766934508daeec7bcd05d9a1584884ce72793f639",
+    "data/passages_section.csv": "76dc1073162167cc365b879517f562a0d29e31c5f4f8ef54d887e4532a30879f"
+  },
+  "timings_seconds": {
+    "keep_stopwords": 5.507,
+    "remove_stopwords": 4.215
+  },
+  "metrics_artifact": "results/retrieval_preprocessing_comparison.csv"
+}

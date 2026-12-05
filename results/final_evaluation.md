@@ -4,7 +4,7 @@
 
 The working language is English. The collection contains 60 public automotive owner manuals, documented in `../data/manuals.csv` with source URLs and in `../data/rights_review.csv` with reuse notes. Original PDFs are retained; cleaned text and stable page/passage IDs are described in `../data/README.md`. The two chunk sets are `../data/passages_fixed.csv` (55,144 passages) and `../data/passages_section.csv` (51,542 passages). The seven intent categories and 250 source-linked questions are in `../data/questions.csv`. The first 60 questions form 30 retrieval tuning and 30 final questions, with 10 unanswerable questions and 10 paraphrases overall.
 
-The questions were AI-drafted and reviewed by the student. The brief asks for student-authored evaluation questions, so review alone does not establish that requirement. Independent labeling of 20 gold passages has not been documented; this must be disclosed to the instructor, not presented as independent agreement.
+Maksym Khramtsov and Oleksandr Buhrii report that they jointly edited and approved the final question wording and vehicle names. An AI assistant helped search for candidate materials and prepare preliminary question drafts. Joint authorship is recorded in `../data/question_authors.csv`. Oleksandr reviewed and assessed 20 proposed passage labels; their first pass was AI-assisted. The reviewed labels matched 18/20 original passage IDs, and both disagreements have evidence-based resolutions in `labeling_20_review.md`. A second AI-assisted pass over 20 additional question IDs matched 19/20 original passage IDs, with one evidence-based resolution in `assistant_labeling_20_review.md`. Neither result is independent blind human labeling. The blank worksheet `../data/independent_labeling_20.csv` remains available for a human pass; no independent inter-annotator agreement is claimed.
 
 ## Tuning experiments (Week 1 and Week 2)
 
@@ -20,6 +20,8 @@ All retrieval comparisons used the same 30 `retrieval_tune` questions. Recall an
 BM25 uses SQLite FTS5 with Porter stemming and weighted model, year, section, and passage text. E5 uses pinned revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, normalized vectors, and the required `query: ` and `passage: ` prefixes. Raw results and runtimes are in `retrieval_tuning_comparison.csv` and `experiment_log.csv`.
 
 The preprocessing hypothesis was that keeping English stopwords would improve intent classification. With the same 177 training and 38 validation questions and a fixed Naive Bayes classifier, removing stopwords instead raised validation macro F1 from 0.656 to 0.698. Detailed scores are in `preprocessing_comparison.csv`.
+
+After the final evaluation was frozen, a separate retrieval preprocessing diagnostic compared retaining versus removing English query stopwords on the 25 answerable **tuning** questions. All other BM25 settings and section-aware chunks were held fixed. The hypothesis that removal would improve exact-passage retrieval was not supported: keeping stopwords gave Recall@1 **0.32** and MRR **0.517**, versus **0.24** and **0.482** with removal; Recall@3 **0.72** and Recall@5 **0.76** matched. This is two extra rank-1 hits in a small set. The frozen deployed configuration and final metrics were not changed. Details are in `retrieval_preprocessing_comparison.csv` and `retrieval_preprocessing_run.json`.
 
 The classifier split groups questions by source manual: 177 train, 38 validation, 35 held-out test. The near-duplicate screening output is `classifier_cross_split_near_duplicates.csv`; intent counts are in `classifier_category_counts.csv`. TF-IDF plus logistic regression and fine-tuned BERT miniature were compared using seeds 13, 42, and 87. Mean validation macro F1 was 0.701 for TF-IDF and 0.672 for BERT. Settings and seed-level measurements are in `intent_classifier_run.json`, `intent_classifier_validation_summary.csv`, and `experiment_log.csv`.
 
@@ -44,7 +46,7 @@ The original tested BERT checkpoint files are not versioned and were overwritten
 
 ## Limits
 
-Final retrieval has only five unanswerable examples, and exact-passage matching can count another useful passage on the same page as a miss. The source question authorship and missing independent labeler evidence remain assignment gaps. The original course brief mentions campus policies; this automotive scope relies on the instructor's approval of any topic.
+Final retrieval has only five unanswerable examples, and exact-passage matching can count another useful passage on the same page as a miss. Independent blind labeler evidence remains an assignment gap. The original course brief mentions campus policies; this automotive scope relies on the instructor's approval of any topic.
 
 ## Task 19: extractive answer
 
@@ -140,4 +142,4 @@ The measurement was run on **Maksym Khramtsov's computer**: an **AMD Ryzen 5 753
 
 ## Task 23: reproducibility and disclosure
 
-The repository root `README.md` gives install, indexing, training, tuning, final-reproduction, API, and latency commands. `requirements.txt` pins the direct Python dependencies used for the complete pipeline. `DATA_CARD.md` and `MODEL_CARD.md` describe sources, rights, labels, frozen settings, results, and known failures. `CONTRIBUTIONS.md` discloses AI-assistant use and records the two confirmed human authors, Maksym Khramtsov and Oleksandr Buhrii. Their detailed division of work still awaits confirmation and is not invented here.
+The repository root `README.md` gives install, indexing, training, tuning, final-reproduction, API, and latency commands. `requirements.txt` pins the direct Python dependencies used for the complete pipeline. `DATA_CARD.md` and `MODEL_CARD.md` describe sources, rights, labels, frozen settings, results, and known failures. `CONTRIBUTIONS.md` discloses AI-assistant use and records the authors' reported joint work and 50/50 contribution split. `../data/question_authors.csv` records joint authorship of the final wording for each question.

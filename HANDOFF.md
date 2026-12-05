@@ -28,8 +28,8 @@ Open `http://127.0.0.1:8000/`. Training may rewrite validation CSV runtimes; ins
 
 ## Remaining tasks from Week 3
 
-1. Both authors: confirm their individual contributions in `CONTRIBUTIONS.md`, including the identity behind the `GrAndezit` Git account.
+1. Both authors report joint work and a 50/50 contribution split in `CONTRIBUTIONS.md`. The identity behind the `GrAndezit` Git account remains unconfirmed.
 2. Task 24: test the README from a fresh clone. State whether a classmate or the author performed the test.
 3. Task 25: prepare the four-page report, live demo, and three-minute backup video.
 
-The brief's authorship and independent-labeling requirements remain disclosed in `results/final_evaluation.md`; do not present AI-drafted questions or self-review as independent student authorship or label agreement.
+The authors' joint final question wording and preliminary AI assistance are disclosed in `results/final_evaluation.md` and `CONTRIBUTIONS.md`. The reviewed 20 labels must not be presented as independent blind agreement.

@@ -1,0 +1,3 @@
+preprocessing,corpus_passages,tuning_questions,answerable_scored,recall_at_1,recall_at_3,recall_at_5,mrr,search_seconds
+keep_stopwords,51542,30,25,0.32,0.72,0.76,0.5165221674876848,5.507
+remove_stopwords,51542,30,25,0.24,0.72,0.76,0.4822389906389906,4.215

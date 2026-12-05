@@ -1,0 +1,2 @@
+question_id,original_passage_id,independent_passage_id,same_page,adjudicated_passage_id,resolution_note
+RQ042,M004-P0148-S001,M004-P0489-S001,False,M004-P0148-S001,Keep PDF page 148 as the frozen canonical label: it explicitly says to change engine oil and filter according to Scheduled Maintenance. PDF page 489 supplies the Schedule 1/2 conditions and is valid additional evidence. The exact-ID mismatch does not imply a wrong answer. Evidence review by assistant; Oleksandr has not separately reviewed this new label.

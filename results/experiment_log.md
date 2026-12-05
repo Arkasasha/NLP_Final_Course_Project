@@ -1,6 +1,6 @@
 # Experiment log and failure list
 
-This log summarizes tuning experiments. The machine-readable `experiment_log.csv` has **19 run rows**, each with settings, seed (when applicable), metrics, runtime scope, and a link to the original result artifact. Regenerate it with `.venv\Scripts\python.exe scripts\build_experiment_log.py`. Retrieval and refusal choices used only `retrieval_tune`; the later one-time `retrieval_final` evaluation is documented in `final_evaluation.md`. Intent classification uses the document-grouped 177/38/35 train/validation/test split from the 250-question dataset. Its held-out test set was evaluated after model settings were fixed.
+This log summarizes tuning experiments and a later diagnostic. The machine-readable `experiment_log.csv` has **21 run rows**, each with settings, seed (when applicable), metrics, runtime scope, and a link to the original result artifact. Regenerate it with `.venv\Scripts\python.exe scripts\build_experiment_log.py`. Retrieval and refusal choices used only `retrieval_tune`; the later one-time `retrieval_final` evaluation is documented in `final_evaluation.md`. Intent classification uses the document-grouped 177/38/35 train/validation/test split from the 250-question dataset. Its held-out test set was evaluated after model settings were fixed.
 
 ## Retrieval experiments
 
@@ -14,6 +14,17 @@ All four rows search the complete fixed-overlap or section-aware corpus and scor
 | Multilingual E5 small | Section-aware | 0.48 | 0.383 | 325.956 s, initial corpus embedding; cached 30-query search 0.148 s |
 
 ## Preprocessing and refusal experiments
+
+A separate **retrieval query preprocessing** comparison was run after the frozen final evaluation, using only the 25 answerable `retrieval_tune` questions. The hypothesis was that removing common English words would improve exact-passage retrieval. The corpus, section-aware chunks, BM25 index, query OR operator, weights, and scoring stayed fixed. Only query stopword removal changed. These rows are a post-final diagnostic and did **not** change the deployed search or threshold.
+
+| Query preprocessing | Recall@1 | Recall@3 | Recall@5 | MRR | Search time |
+|---|---:|---:|---:|---:|---:|
+| Keep stopwords | 0.32 | 0.72 | 0.76 | 0.517 | 5.507 s |
+| Remove stopwords (frozen baseline) | 0.24 | 0.72 | 0.76 | 0.482 | 4.215 s |
+
+The hypothesis was not supported: keeping stopwords retrieved the exact passage at rank 1 for two more questions, while Recall@3 and @5 were unchanged. This 25-question diagnostic is too small to establish a reliable improvement. Settings and question-level predictions are in `retrieval_preprocessing_run.json` and `retrieval_preprocessing_predictions.csv`.
+
+The following comparison concerns **classifier input preprocessing**, not retrieval:
 
 The preprocessing comparison holds a lowercase-unigram multinomial Naive Bayes model (`alpha=1`) and 177/38 classifier train/validation questions fixed. The sole choice is retaining or removing the explicit English stopword list. Runtimes include fitting and validation prediction, not file I/O.
 

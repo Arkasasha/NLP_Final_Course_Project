@@ -1,21 +1,9 @@
-# Contribution log and AI-assistant disclosure
+﻿# Contribution log and AI-assistant disclosure
 
-This project has **two confirmed human authors: Maksym Khramtsov and Oleksandr Buhrii**. The requested “solo contribution log” does not describe the actual team. This log records only contributions supported by the available Git history or by explicit statements; the final division of work between the two authors still needs their confirmation.
+**Maksym Khramtsov and Oleksandr Buhrii** confirm that they worked together throughout the project and divide their contribution equally, **50% each**. They jointly chose the automotive-manual topic and vehicle names, prepared the final question wording, reviewed the documents and labels, worked on the data pipeline, retrieval and classifiers, API, evaluation, and documentation. No exclusive ownership of an individual task is claimed. The joint author entry for each question is recorded in `data/question_authors.csv`.
 
-| Person / account | Verified evidence | Attribution limit |
-|---|---|---|
-| Oleksandr Buhrii | Git commits `b19ee54`, `b8901e2`, `4bb1f3c`, `dd3627b`, `de65391`, and `4d88af9` cover the initial repository, source updates, classifier split work, and Task 16 API/experiment updates. | Git authorship shows the account that committed these changes; the exact share of manual work should be confirmed by Oleksandr. |
-| Maksym Khramtsov | Confirmed as a project coauthor and owner of the computer used for the Task 22 CPU latency test (`results/cpu_latency_run.json`). | His complete task breakdown has not yet been provided. Do not equate computer ownership with authorship of every code or data artifact. |
-| `GrAndezit` Git account | Commits `1a7f82b`, `070a44a`, and `7c98ac8` through `f9d7864` cover the manuals, cleaning, Tasks 17–22, and the handoff work. | The account's human identity has not been explicitly confirmed in this log. Several later commits include AI-assisted code and writing. |
+The percentage is the authors' reported division of their joint work, not an estimate from commit counts. Git records who committed a change, but does not measure each person's work on a shared task. The identity of the `GrAndezit` Git account is not established by this contribution statement.
 
-## AI-assistant use
+## AI-assistant disclosure
 
-An AI coding assistant helped draft parts of the question set, write and revise Python scripts, build the FastAPI front end, analyze experiment outputs, review extractive answers, and prepare reports and documentation. The 250 questions were AI-drafted and subsequently reviewed by a student; this is disclosed in `DATA_CARD.md`. A project author manually checked and confirmed the 30 final answer ratings in `results/final_answer_ratings.csv`. The assistant's code, calculations, and prose should be reviewed by the human authors before submission; AI assistance must not be presented as independent human labeling or original student question writing.
-
-## Items to complete before submission
-
-1. Both authors should add a short dated account of the tasks they personally performed and reviewed, including any external notes or data work not visible in Git.
-2. Confirm whether the `GrAndezit` Git identity belongs to Maksym Khramtsov, Oleksandr Buhrii, or another collaborator.
-3. If an independent labeler checked 20 gold passages, attach the labels, agreement calculation, and resolved differences. None are currently documented.
-
-This log does not invent an even 50/50 contribution split or claim that a Git commit alone proves who wrote every line.
+An AI assistant helped search for and identify candidate source materials, prepare preliminary question drafts, write and revise scripts and the API, analyze results, review answers, and prepare documentation. Maksym Khramtsov and Oleksandr Buhrii state that they edited and approved the final wording of every question and reviewed the source materials, names, labels, and project materials. This human editing and approval does not change the provenance of preliminary drafts. The 20-label review and its distinction from blind independent labeling are described in `results/final_evaluation.md`.
