@@ -83,6 +83,7 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8765/ask")
     parser.add_argument("--count", type=int, default=60)
     parser.add_argument("--warmup", type=int, default=5)
+    parser.add_argument("--machine-owner", default="not recorded")
     args = parser.parse_args()
     if args.count < 50 or args.warmup < 0:
         parser.error("count must be at least 50 and warmup nonnegative")
@@ -113,7 +114,8 @@ def main():
         "mean_ms": round(statistics.mean(values), 3),
         "refused": sum(row["refused"] for row in observations),
         "intent_counts": dict(sorted(Counter(row["intent"] for row in observations).items())),
-        "machine": {"cpu": cpu_name(), "physical_cores": psutil.cpu_count(logical=False),
+        "machine": {"owner": args.machine_owner,
+                    "cpu": cpu_name(), "physical_cores": psutil.cpu_count(logical=False),
                     "logical_processors": os.cpu_count(),
                     "ram_gib": round(psutil.virtual_memory().total / 1024**3, 2),
                     "os": platform.platform(), "python": platform.python_version(),

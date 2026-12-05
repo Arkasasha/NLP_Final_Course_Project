@@ -72,7 +72,7 @@ Start the baseline API on port 8765, then run the benchmark in a second terminal
 
 ```powershell
 .venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8765
-.venv\Scripts\python.exe -m scripts.measure_cpu_latency --url http://127.0.0.1:8765/ask --count 60 --warmup 5
+.venv\Scripts\python.exe -m scripts.measure_cpu_latency --url http://127.0.0.1:8765/ask --count 60 --warmup 5 --machine-owner "Maksym Khramtsov"
 ```
 
 The script sends 60 distinct train/validation questions through localhost HTTP, excluding both held-out splits. It saves per-question times in `results/cpu_latency_requests.csv` and summary statistics plus machine specifications in `results/cpu_latency_run.json`. Five warmup requests, server startup, model loading, and index construction are excluded from the measured median.

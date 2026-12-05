@@ -28,6 +28,7 @@
     "warnings_troubleshooting": 8
   },
   "machine": {
+    "owner": "Maksym Khramtsov",
     "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
     "physical_cores": 6,
     "logical_processors": 12,
